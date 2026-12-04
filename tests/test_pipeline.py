@@ -343,6 +343,19 @@ def test_e3_optimization_benchmark_and_svg_map():
     assert "Guadalajara – ZMG (Jalisco)" in app_code
     assert "🛰️ Mapa Satelital Interactivo (2D)" in app_code
     assert "🏙️ Vista Volumétrica (3D)" in app_code
+    assert "Nivel de Precio y Equipamiento Urbano" in app_code
+    assert "Rentabilidad Anual (Yield %)" in app_code
+    assert "💎 Joyas de Alto Yield (Comprar)" in app_code
+    assert "🏆 Zonas Prime Consolidadas" in app_code
+    assert "📈 Mercado Emergente" in app_code
+    assert "⚠️ Sobrevaluadas / Bajo Retorno" in app_code
+    assert "🔬 Ver detalle estadístico multivariado (PCA & MANOVA - E3)" in app_code
+    assert "Recomendación óptima: Ofrecer" in app_code
+    assert "⚡ Velocidad y Confiabilidad de Datos: Redujimos el tiempo de procesamiento en" in app_code
+    assert "⚙️ Ver Experimento Factorial 2³ y Tabla ANOVA (Evidencia de Ingeniería E2)" in app_code
+    assert app_code.index("Simulador Comercial What-If a 24 Meses") < app_code.index(
+        "⚙️ Ver Experimento Factorial 2³ y Tabla ANOVA (Evidencia de Ingeniería E2)"
+    )
     assert "color: #0F172A" not in app_code, "No deben quedar títulos en azul marino oscuro (#0F172A) sobre fondo oscuro"
 
 

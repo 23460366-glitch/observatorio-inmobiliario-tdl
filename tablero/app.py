@@ -616,8 +616,8 @@ st.markdown(
 tab1, tab2, tab3, tab4 = st.tabs(
     [
         "01 • Pronóstico Econométrico (E1)",
-        "02 • Explorador Satelital 2D/3D & PCA/MANOVA (E2 y E3)",
-        "03 • Diseño Factorial 2³ & Simulador What-If (E2)",
+        "02 • Explorador Satelital 2D/3D & Mapa de Inversión (E2 y E3)",
+        "03 • Simulador Comercial What-If & Ingeniería E2",
         "04 • Optimización Pipeline E3, Sello TDL & Planes B2B (E3 y E4)",
     ]
 )
@@ -1044,183 +1044,172 @@ with tab2:
     st.dataframe(df_geo_filt, width="stretch")
 
     st.divider()
-    section_heading("layers", f"Análisis Multivariado de Perfiles Urbanos: Mardia, PCA Biplot y MANOVA (E3) — {region_titulo_corto}")
-
-    mv_col1, mv_col2 = st.columns([1.0, 1.35])
-    with mv_col1:
-        st.markdown("##### 1. Matriz de Correlaciones Multivariadas")
-        fig_corr = px.imshow(
-            e3_mv["correlacion_df"],
-            text_auto=".2f",
-            color_continuous_scale="RdBu_r",
-            zmin=-1,
-            zmax=1,
-            aspect="auto",
-        )
-        apply_dark_plotly_theme(fig_corr, height=390)
-        fig_corr.update_layout(margin={"l": 10, "r": 10, "t": 20, "b": 10})
-        st.plotly_chart(fig_corr, width="stretch")
-
-        norm_mv = e3_mv["normalidad_multivariada"]
-        st.markdown("##### 2. Prueba de Normalidad Multivariada de Mardia")
-        st.write(
-            f"- **Asimetría Multivariada de Mardia:** $b_{{1,p}} = {norm_mv['mardia_skewness_stat']}$ "
-            f"($\\chi^2 = {norm_mv['mardia_skewness_chi2']}, p = {norm_mv['mardia_skewness_pvalue']}$)\n"
-            f"- **Curtosis Multivariada de Mardia:** $b_{{2,p}} = {norm_mv['mardia_kurtosis_stat']}$ "
-            f"($Z = {norm_mv['mardia_kurtosis_z']}, p = {norm_mv['mardia_kurtosis_pvalue']}$)"
-        )
-
-    with mv_col2:
-        pca_data = e3_mv["pca"]
-        scores_df = pca_data["scores_colonias_df"]
-        loadings_df = pca_data["loadings_df"]
-        v1, v2 = pca_data["varianza_explicada_pct"][0], pca_data["varianza_explicada_pct"][1]
-
-        st.markdown(
-            f"##### 3. Biplot de Componentes Principales (PC1: {v1}% + PC2: {v2}% = {pca_data['varianza_acumulada_2pc_pct']}% Varianza)"
-        )
-        fig_biplot = px.scatter(
-            scores_df,
-            x="PC1",
-            y="PC2",
-            color="perfil_negocio_pca",
-            text="colonia",
-            size="denue_unidades_buffer_500m",
-            hover_data=["alcaldia_municipio", "precio_m2_promedio_mxn", "yield_bruto_promedio_pct"],
-            template="plotly_dark",
-        )
-        fig_biplot.update_traces(textposition="top center", textfont={"color": "#F8FAFC", "size": 11})
-
-        scale_arrow = 2.8
-        for _, lrow in loadings_df.iterrows():
-            vx = float(lrow["PC1_Consolidacion_Equipamiento_y_Valor"]) * scale_arrow
-            vy = float(lrow["PC2_Rentabilidad_Yield_vs_Vacancia"]) * scale_arrow
-            fig_biplot.add_annotation(
-                x=vx,
-                y=vy,
-                ax=0,
-                ay=0,
-                xref="x",
-                yref="y",
-                axref="x",
-                ayref="y",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1.2,
-                arrowwidth=2,
-                arrowcolor="#F87171",
-                text=f"<b>{lrow['variable']}</b>",
-                font={"size": 10.5, "color": "#FCA5A5"},
-            )
-
-        apply_dark_plotly_theme(fig_biplot, height=460)
-        fig_biplot.update_layout(
-            xaxis_title=f"PC1: Consolidación, Equipamiento DENUE y Valor Patrimonial ({v1}%)",
-            yaxis_title=f"PC2: Rentabilidad Yield Anual (%) vs. Vacancia ({v2}%)",
-            legend={"orientation": "h", "y": -0.24},
-        )
-        st.plotly_chart(fig_biplot, width="stretch")
-
-    st.markdown("##### 4. Resultados de MANOVA (Lambda de Wilks, Traza de Pillai, Hotelling-Lawley y Raíz de Roy)")
-    st.dataframe(e3_mv["manova_tabla_df"], width="stretch")
-
-# ==============================================================================
-# PESTAÑA 3: EXPERIMENTO FACTORIAL 2^3 Y SIMULADOR WHAT-IF (E2)
-# ==============================================================================
-with tab3:
-    section_heading("sliders", "Diseño Experimental Factorial 2³ Aleatorizado con Réplicas (Rendimiento del Pipeline E2)")
+    section_heading("layers", f"Mapa Estratégico de Cuadrantes de Inversión Inmobiliaria — {region_titulo_corto}")
     st.caption(
-        "**Factores evaluados:** **A:** Tamaño de Lote (`-1`: 250 regs vs `+1`: 1,500 regs) × "
-        "**B:** Estrategia de Validación (`-1`: Iteración Fila-a-Fila vs `+1`: Vectorizado Pandera) × "
-        "**C:** Formato de Salida (`-1`: JSON Texto vs `+1`: CSV Columnar). **Variable de Respuesta:** Latencia (ms / 1,000 regs)."
+        "Clasificación automática de colonias cruzando **Nivel de Precio y Equipamiento Urbano** (Eje X) contra **Rentabilidad Anual (Yield %)** (Eje Y) para detectar oportunidades de compra."
     )
 
-    df_exp = e2_fact["experimento_2_3_df"]
-    df_anova = e2_fact["anova_tabla_df"]
-    conf_info = e2_fact["corrida_confirmacion"]
-    sup_info = e2_fact["supuestos_anova"]
+    pca_data = e3_mv["pca"]
+    scores_df = pca_data["scores_colonias_df"].copy()
+    loadings_df = pca_data["loadings_df"]
+    v1, v2 = pca_data["varianza_explicada_pct"][0], pca_data["varianza_explicada_pct"][1]
 
-    ek1, ek2, ek3, ek4 = st.columns(4)
-    with ek1:
-        st.markdown(render_kpi_card(SVG["cpu"], "Configuración Base (-1,-1,-1)", f"{conf_info['tiempo_medio_base_ms']} ms", "Iterativo JSON sin vectorizar", "rgba(148, 163, 184, 0.16)"), unsafe_allow_html=True)
-    with ek2:
-        st.markdown(render_kpi_card(SVG["zap"], "Configuración Óptima (+1,+1,+1)", f"{conf_info['tiempo_medio_optimo_ms']} ms", "Vectorizado Pandera + CSV", "rgba(16, 185, 129, 0.16)"), unsafe_allow_html=True)
-    with ek3:
-        st.markdown(render_kpi_card(SVG["trend"], "Reducción de Latencia (2³)", f"-{conf_info['reduccion_latencia_pct']}%", "Corrida de confirmación validada", "rgba(56, 189, 248, 0.16)"), unsafe_allow_html=True)
-    with ek4:
-        st.markdown(
-            render_kpi_card(
-                SVG["shield"],
-                "Supuestos ANOVA",
-                f"p={sup_info['shapiro_wilk_pvalue']:.2f} | p={sup_info['levene_pvalue']:.2f}",
-                "Shapiro-Wilk y Levene cumplidos",
-                "rgba(245, 158, 11, 0.16)",
-            ),
-            unsafe_allow_html=True,
+    # Alinear el signo de los ejes latentes para que +X siempre represente Mayor Precio/Equipamiento y +Y Mayor Yield %
+    sign_x = (
+        1.0
+        if np.corrcoef(
+            scores_df["PC1"],
+            scores_df["precio_m2_promedio_mxn"] + 0.5 * scores_df["denue_unidades_buffer_500m"],
+        )[0, 1]
+        >= 0
+        else -1.0
+    )
+    sign_y = (
+        1.0
+        if np.corrcoef(scores_df["PC2"], scores_df["yield_bruto_promedio_pct"])[0, 1] >= 0
+        else -1.0
+    )
+    scores_df["eje_x_negocio"] = (scores_df["PC1"] * sign_x).round(3)
+    scores_df["eje_y_negocio"] = (scores_df["PC2"] * sign_y).round(3)
+
+    def _clasificar_cuadrante_inversion(row: pd.Series) -> str:
+        if row["eje_x_negocio"] >= 0 and row["eje_y_negocio"] >= 0:
+            return "💎 Joyas de Alto Yield (Comprar)"
+        if row["eje_x_negocio"] >= 0 and row["eje_y_negocio"] < 0:
+            return "🏆 Zonas Prime Consolidadas"
+        if row["eje_x_negocio"] < 0 and row["eje_y_negocio"] >= 0:
+            return "📈 Mercado Emergente"
+        return "⚠️ Sobrevaluadas / Bajo Retorno"
+
+    scores_df["cuadrante_inversion"] = scores_df.apply(_clasificar_cuadrante_inversion, axis=1)
+
+    quadrant_colors = {
+        "💎 Joyas de Alto Yield (Comprar)": "#10B981",
+        "🏆 Zonas Prime Consolidadas": "#FBBF24",
+        "📈 Mercado Emergente": "#38BDF8",
+        "⚠️ Sobrevaluadas / Bajo Retorno": "#F87171",
+    }
+
+    x_span = max(float(scores_df["eje_x_negocio"].abs().max()) * 1.32, 2.2)
+    y_span = max(float(scores_df["eje_y_negocio"].abs().max()) * 1.35, 2.0)
+
+    fig_biplot = px.scatter(
+        scores_df,
+        x="eje_x_negocio",
+        y="eje_y_negocio",
+        color="cuadrante_inversion",
+        color_discrete_map=quadrant_colors,
+        category_orders={
+            "cuadrante_inversion": [
+                "💎 Joyas de Alto Yield (Comprar)",
+                "🏆 Zonas Prime Consolidadas",
+                "📈 Mercado Emergente",
+                "⚠️ Sobrevaluadas / Bajo Retorno",
+            ]
+        },
+        text="colonia",
+        size="denue_unidades_buffer_500m",
+        size_max=22,
+        custom_data=["alcaldia_municipio", "precio_m2_promedio_mxn", "yield_bruto_promedio_pct", "denue_unidades_buffer_500m", "cuadrante_inversion"],
+        template="plotly_dark",
+    )
+    fig_biplot.update_traces(
+        textposition="top center",
+        textfont={"color": "#F8FAFC", "size": 11.5},
+        hovertemplate=(
+            "<b>%{text}</b> (%{customdata[0]})<br>"
+            "<b>Clasificación:</b> %{customdata[4]}<br>"
+            "<b>Renta Promedio:</b> $%{customdata[1]:,.2f} MXN/m²<br>"
+            "<b>Rentabilidad (Yield):</b> %{customdata[2]:.2f}% anual<br>"
+            "<b>Equipamiento DENUE (500m):</b> %{customdata[3]} comercios<extra></extra>"
+        ),
+    )
+
+    # Fondos sutiles y líneas divisorias de los 4 cuadrantes estratégicos
+    fig_biplot.add_shape(type="rect", x0=0, y0=0, x1=x_span, y1=y_span, fillcolor="rgba(16, 185, 129, 0.07)", line_width=0, layer="below")
+    fig_biplot.add_shape(type="rect", x0=0, y0=-y_span, x1=x_span, y1=0, fillcolor="rgba(251, 191, 36, 0.06)", line_width=0, layer="below")
+    fig_biplot.add_shape(type="rect", x0=-x_span, y0=0, x1=0, y1=y_span, fillcolor="rgba(56, 189, 248, 0.07)", line_width=0, layer="below")
+    fig_biplot.add_shape(type="rect", x0=-x_span, y0=-y_span, x1=0, y1=0, fillcolor="rgba(248, 113, 113, 0.06)", line_width=0, layer="below")
+    fig_biplot.add_hline(y=0, line_dash="dash", line_color="rgba(148, 163, 184, 0.35)", line_width=1.2)
+    fig_biplot.add_vline(x=0, line_dash="dash", line_color="rgba(148, 163, 184, 0.35)", line_width=1.2)
+
+    quad_labels = [
+        (x_span * 0.96, y_span * 0.92, "right", "💎 Joyas de Alto Yield (Comprar)", "#34D399"),
+        (x_span * 0.96, -y_span * 0.92, "right", "🏆 Zonas Prime Consolidadas", "#FBBF24"),
+        (-x_span * 0.96, y_span * 0.92, "left", "📈 Mercado Emergente", "#38BDF8"),
+        (-x_span * 0.96, -y_span * 0.92, "left", "⚠️ Sobrevaluadas / Bajo Retorno", "#FCA5A5"),
+    ]
+    for qx, qy, qanchor, qtxt, qcol in quad_labels:
+        fig_biplot.add_annotation(
+            x=qx,
+            y=qy,
+            text=f"<b>{qtxt}</b>",
+            showarrow=False,
+            xanchor=qanchor,
+            font={"size": 12, "color": qcol},
+            bgcolor="rgba(11, 17, 32, 0.78)",
+            bordercolor=qcol,
+            borderwidth=1,
+            borderpad=5,
         )
 
-    st.write("")
-    fe_col1, fe_col2 = st.columns(2)
-    with fe_col1:
-        st.markdown("##### Gráfica de Efectos Principales e Interacciones (ms)")
-        df_eff = pd.DataFrame(e2_fact["efectos_principales_interacciones"])
-        fig_eff = px.bar(
-            df_eff,
-            x="efecto_ms",
-            y="termino",
-            orientation="h",
-            color="contribucion_pct",
-            text="efecto_ms",
-            color_continuous_scale="Tealgrn",
-            template="plotly_dark",
-        )
-        apply_dark_plotly_theme(fig_eff, height=360)
-        fig_eff.update_layout(xaxis_title="Efecto Estimado sobre Latencia (ms)", yaxis_title="Término Factorial")
-        st.plotly_chart(fig_eff, width="stretch")
+    apply_dark_plotly_theme(fig_biplot, height=520)
+    fig_biplot.update_layout(
+        xaxis={"title": "Nivel de Precio y Equipamiento Urbano", "range": [-x_span, x_span]},
+        yaxis={"title": "Rentabilidad Anual (Yield %)", "range": [-y_span, y_span]},
+        legend_title_text="Cuadrante de Inversión:",
+        legend={"orientation": "h", "y": 1.11, "x": 0.0},
+    )
+    st.plotly_chart(fig_biplot, width="stretch")
 
-    with fe_col2:
-        st.markdown("##### Gráfica de Interacción de 2 Vías ($A \\times B$: Tamaño de Lote × Validación)")
-        df_inter_ab = (
-            df_exp.groupby(["A_etiqueta", "B_etiqueta"], as_index=False)["tiempo_ejecucion_ms"]
-            .mean()
-            .round(2)
-        )
-        fig_ab = px.line(
-            df_inter_ab,
-            x="A_etiqueta",
-            y="tiempo_ejecucion_ms",
-            color="B_etiqueta",
-            markers=True,
-            color_discrete_sequence=["#38BDF8", "#10B981"],
-            template="plotly_dark",
-        )
-        apply_dark_plotly_theme(fig_ab, height=360)
-        fig_ab.update_layout(
-            xaxis_title="Factor A: Tamaño de Lote",
-            yaxis_title="Tiempo Medio de Ejecución (ms / 1k regs)",
-        )
-        st.plotly_chart(fig_ab, width="stretch")
-
-    st.markdown("##### Tabla ANOVA Multifactorial ($2^3$ con $r=3$ réplicas, $N=24$ corridas)")
-    st.dataframe(df_anova, width="stretch")
-
-    comp_24 = e2_fact["comparativa_2_4_vs_2_4_1"]
-    with st.expander("Comparación Teórico-Práctica: Diseño Factorial Completo 2⁴ (16 corridas) vs Fraccionado 2⁴⁻¹ (8 corridas - Resolución IV)", expanded=True):
-        c24_1, c24_2 = st.columns([1.15, 1.0])
-        with c24_1:
-            st.markdown(
-                f"""
-                - **Nuevo Factor D evaluado:** `D_Cache_Memoria` (`-1`: Sin caché, `+1`: Caché en RAM).
-                - **Generador de la Fracción $2^{{4-1}}$:** `{comp_24['generador_fraccion']}` ({comp_24['resolucion']}).
-                - **Ahorro Experimental:** Reduce de **{comp_24['corridas_con_3_replicas_completo']} corridas** ($16 \\times 3$) a **{comp_24['corridas_con_3_replicas_fraccionado']} corridas** ($8 \\times 3$), logrando un **ahorro del {comp_24['ahorro_experimental_pct']}%** en tiempo y cómputo.
-                - **Estructura de Alias:** `{', '.join(comp_24['estructura_alias_principales'])}`
-                """
+    # Detalle estadístico multivariado encapsulado para evaluación académica (E3)
+    with st.expander("🔬 Ver detalle estadístico multivariado (PCA & MANOVA - E3)", expanded=False):
+        mv_col1, mv_col2 = st.columns(2)
+        with mv_col1:
+            st.markdown("##### 1. Matriz de Correlaciones de Pearson")
+            fig_corr = px.imshow(
+                e3_mv["correlacion_df"],
+                text_auto=".2f",
+                color_continuous_scale="RdBu_r",
+                zmin=-1,
+                zmax=1,
+                aspect="auto",
             )
-        with c24_2:
-            st.dataframe(comp_24["matriz_fraccionada_2_4_1_df"], width="stretch")
+            apply_dark_plotly_theme(fig_corr, height=360)
+            fig_corr.update_layout(margin={"l": 10, "r": 10, "t": 20, "b": 10})
+            st.plotly_chart(fig_corr, width="stretch")
 
-    st.divider()
-    section_heading("target", f"Simulador Comercial What-If de Contratos a 24 Meses — {region_titulo_corto}")
+            norm_mv = e3_mv["normalidad_multivariada"]
+            st.markdown("##### 2. Prueba de Normalidad Multivariada de Mardia")
+            st.write(
+                f"- **Asimetría Multivariada de Mardia:** $b_{{1,p}} = {norm_mv['mardia_skewness_stat']}$ "
+                f"($\\chi^2 = {norm_mv['mardia_skewness_chi2']}, p = {norm_mv['mardia_skewness_pvalue']}$)\n"
+                f"- **Curtosis Multivariada de Mardia:** $b_{{2,p}} = {norm_mv['mardia_kurtosis_stat']}$ "
+                f"($Z = {norm_mv['mardia_kurtosis_z']}, p = {norm_mv['mardia_kurtosis_pvalue']}$)"
+            )
+        with mv_col2:
+            st.markdown(
+                f"##### 3. Matriz de Covarianzas y Cargas PCA ({v1}% + {v2}% = {pca_data['varianza_acumulada_2pc_pct']}% Varianza)"
+            )
+            cov_cols = list(e3_mv["correlacion_df"].columns)
+            st.caption("**Matriz de Covarianzas Muestrales (Variables de Capa Oro):**")
+            st.dataframe(df_geo_gold[cov_cols].cov().round(2), width="stretch")
+            st.caption("**Cargas Factoriales (Loadings PC1, PC2 y PC3):**")
+            st.dataframe(loadings_df, width="stretch")
+
+        st.markdown("##### 4. Resultados de MANOVA (Lambda de Wilks, Traza de Pillai, Hotelling-Lawley y Raíz de Roy)")
+        st.dataframe(e3_mv["manova_tabla_df"], width="stretch")
+
+# ==============================================================================
+# PESTAÑA 3: SIMULADOR COMERCIAL WHAT-IF (ARRIBA) Y EVIDENCIA FACTORIAL 2^3 (E2)
+# ==============================================================================
+with tab3:
+    # 1) PRIORIDAD COMERCIAL ARRIBA: SIMULADOR WHAT-IF A 24 MESES CON RECOMENDACIÓN AUTOMÁTICA
+    section_heading("target", f"Simulador Comercial What-If a 24 Meses — {region_titulo_corto}")
+    st.caption(
+        "Simula cuánto dinero efectivo acumulas en 24 meses al ajustar el descuento por contrato de largo plazo frente a los días de vacancia que te ahorras."
+    )
+
     s_col1, s_col2, s_col3 = st.columns(3)
     with s_col1:
         subzona_sim = st.selectbox(
@@ -1240,7 +1229,7 @@ with tab3:
         descuento_sel = st.select_slider(
             "Política de Descuento en Contrato de 24 Meses (%):",
             options=[0.0, 5.0, 10.0, 15.0],
-            value=5.0,
+            value=0.0,
         )
 
     df_sub_w = df_whatif[
@@ -1258,35 +1247,176 @@ with tab3:
             * df_sim_calc["renta_mensual_con_descuento_mxn"]
             * (df_sim_calc["tasa_ocupacion_24m_promedio_pct"] / 100.0)
         ).round(2)
+        df_sim_calc["etiqueta_descuento"] = df_sim_calc["descuento_contrato_pct"].map(lambda d: f"{d:.0f}% desc.")
+        df_sim_calc["etiqueta_ingreso"] = df_sim_calc["ingreso_neto_24m_simulado_mxn"].map(lambda v: f"${v:,.0f} MXN")
+
+        best_w = df_sim_calc.sort_values("ingreso_neto_24m_simulado_mxn", ascending=False).iloc[0]
+        worst_w = df_sim_calc.sort_values("ingreso_neto_24m_simulado_mxn", ascending=True).iloc[0]
+        ventaja_mxn = float(best_w["ingreso_neto_24m_simulado_mxn"] - worst_w["ingreso_neto_24m_simulado_mxn"])
+
+        st.markdown(
+            f"""
+            <div class="tdl-invest-box">
+                <div class="tdl-invest-title">{SVG['coins']} <span>Recomendación Comercial Automática para Maximizar tu Flujo</span></div>
+                <div class="tdl-invest-lead">
+                    Recomendación óptima: Ofrecer <span class="tdl-invest-highlight">{best_w['descuento_contrato_pct']:.0f}% de descuento</span>
+                    maximiza tu ingreso acumulado en <span class="tdl-invest-gain">${best_w['ingreso_neto_24m_simulado_mxn']:,.0f} MXN</span>
+                    con <span class="tdl-invest-gain">{best_w['tasa_ocupacion_24m_promedio_pct']:.0f}% de ocupación</span> en 24 meses.
+                </div>
+                <div class="tdl-invest-sub">
+                    • <b>Protección patrimonial:</b> Esta estrategia genera <b>+${ventaja_mxn:,.0f} MXN adicionales</b> frente a sobre-descontar ({worst_w['descuento_contrato_pct']:.0f}%), manteniendo la vacancia promedio en apenas <b>{best_w['dias_vacancia_promedio']:.0f} días</b>.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
         fig_w = px.bar(
             df_sim_calc,
-            x="descuento_contrato_pct",
+            x="etiqueta_descuento",
             y="ingreso_neto_24m_simulado_mxn",
             color="tasa_ocupacion_24m_promedio_pct",
-            text="ingreso_neto_24m_simulado_mxn",
+            text="etiqueta_ingreso",
             labels={
-                "descuento_contrato_pct": "Descuento Otorgado (%)",
+                "etiqueta_descuento": "Política de Descuento en Contrato a 24 Meses",
                 "ingreso_neto_24m_simulado_mxn": "Ingreso Efectivo Acumulado 24m ($ MXN)",
                 "tasa_ocupacion_24m_promedio_pct": "Ocupación 24m (%)",
             },
             template="plotly_dark",
             color_continuous_scale="Tealgrn",
         )
-        apply_dark_plotly_theme(fig_w, height=350)
+        fig_w.update_traces(textposition="outside", textfont={"color": "#F8FAFC", "size": 12.5})
+        apply_dark_plotly_theme(fig_w, height=400)
+        y_max_w = float(df_sim_calc["ingreso_neto_24m_simulado_mxn"].max()) * 1.14
+        fig_w.update_layout(yaxis={"range": [0, y_max_w]})
         st.plotly_chart(fig_w, width="stretch")
-        st.dataframe(
-            df_sim_calc[
-                [
-                    "descuento_contrato_pct",
-                    "dias_vacancia_promedio",
-                    "tasa_ocupacion_24m_promedio_pct",
-                    "renta_mensual_con_descuento_mxn",
-                    "ingreso_neto_24m_simulado_mxn",
-                ]
-            ],
-            use_container_width=True,
+
+        df_sim_display = df_sim_calc[
+            [
+                "descuento_contrato_pct",
+                "dias_vacancia_promedio",
+                "tasa_ocupacion_24m_promedio_pct",
+                "renta_mensual_con_descuento_mxn",
+                "ingreso_neto_24m_simulado_mxn",
+            ]
+        ].rename(
+            columns={
+                "descuento_contrato_pct": "Descuento (%)",
+                "dias_vacancia_promedio": "Días Vacancia Est.",
+                "tasa_ocupacion_24m_promedio_pct": "Ocupación 24m (%)",
+                "renta_mensual_con_descuento_mxn": "Renta Mensual Efectiva ($ MXN)",
+                "ingreso_neto_24m_simulado_mxn": "Ingreso Acumulado 24m ($ MXN)",
+            }
         )
+        st.dataframe(df_sim_display, width="stretch")
+
+    st.divider()
+    # 2) RESUMEN EJECUTIVO DE 1 BLOQUE + EXPANDER DE INGENIERÍA (EXPERIMENTO FACTORIAL 2^3 Y ANOVA)
+    df_exp = e2_fact["experimento_2_3_df"]
+    df_anova = e2_fact["anova_tabla_df"]
+    conf_info = e2_fact["corrida_confirmacion"]
+    sup_info = e2_fact["supuestos_anova"]
+    comp_24 = e2_fact["comparativa_2_4_vs_2_4_1"]
+
+    st.markdown(
+        f"""
+        <div class="tdl-callout" style="border-left-color: #10B981; padding: 16px 20px;">
+            <div style="font-size: 16px; font-weight: 800; color: #F8FAFC; margin-bottom: 4px;">
+                ⚡ Velocidad y Confiabilidad de Datos: Redujimos el tiempo de procesamiento en {conf_info['reduccion_latencia_pct']}% para actualizar precios en segundos
+            </div>
+            <div style="font-size: 13.5px; color: #CBD5E1;">
+                Nuestro motor validado estadísticamente procesa y audita cada lote de ofertas pasando de <b>{conf_info['tiempo_medio_base_ms']} ms</b> a solo <b>{conf_info['tiempo_medio_optimo_ms']} ms</b> por cada 1,000 inmuebles, garantizando datos frescos y libres de errores para tus valuaciones.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.write("")
+
+    with st.expander("⚙️ Ver Experimento Factorial 2³ y Tabla ANOVA (Evidencia de Ingeniería E2)", expanded=False):
+        st.caption(
+            "**Factores evaluados:** **A:** Tamaño de Lote (`-1`: 250 regs vs `+1`: 1,500 regs) × "
+            "**B:** Estrategia de Validación (`-1`: Iteración Fila-a-Fila vs `+1`: Vectorizado Pandera) × "
+            "**C:** Formato de Salida (`-1`: JSON Texto vs `+1`: CSV Columnar). **Variable de Respuesta:** Latencia (ms / 1,000 regs)."
+        )
+        ek1, ek2, ek3, ek4 = st.columns(4)
+        with ek1:
+            st.markdown(render_kpi_card(SVG["cpu"], "Configuración Base (-1,-1,-1)", f"{conf_info['tiempo_medio_base_ms']} ms", "Iterativo JSON sin vectorizar", "rgba(148, 163, 184, 0.16)"), unsafe_allow_html=True)
+        with ek2:
+            st.markdown(render_kpi_card(SVG["zap"], "Configuración Óptima (+1,+1,+1)", f"{conf_info['tiempo_medio_optimo_ms']} ms", "Vectorizado Pandera + CSV", "rgba(16, 185, 129, 0.16)"), unsafe_allow_html=True)
+        with ek3:
+            st.markdown(render_kpi_card(SVG["trend"], "Reducción de Latencia (2³)", f"-{conf_info['reduccion_latencia_pct']}%", "Corrida de confirmación validada", "rgba(56, 189, 248, 0.16)"), unsafe_allow_html=True)
+        with ek4:
+            st.markdown(
+                render_kpi_card(
+                    SVG["shield"],
+                    "Supuestos ANOVA",
+                    f"p={sup_info['shapiro_wilk_pvalue']:.2f} | p={sup_info['levene_pvalue']:.2f}",
+                    "Shapiro-Wilk y Levene cumplidos",
+                    "rgba(245, 158, 11, 0.16)",
+                ),
+                unsafe_allow_html=True,
+            )
+
+        st.write("")
+        fe_col1, fe_col2 = st.columns(2)
+        with fe_col1:
+            st.markdown("##### Gráfica de Efectos Principales e Interacciones (ms)")
+            df_eff = pd.DataFrame(e2_fact["efectos_principales_interacciones"])
+            fig_eff = px.bar(
+                df_eff,
+                x="efecto_ms",
+                y="termino",
+                orientation="h",
+                color="contribucion_pct",
+                text="efecto_ms",
+                color_continuous_scale="Tealgrn",
+                template="plotly_dark",
+            )
+            apply_dark_plotly_theme(fig_eff, height=360)
+            fig_eff.update_layout(xaxis_title="Efecto Estimado sobre Latencia (ms)", yaxis_title="Término Factorial")
+            st.plotly_chart(fig_eff, width="stretch")
+
+        with fe_col2:
+            st.markdown("##### Gráfica de Interacción de 2 Vías ($A \\times B$: Tamaño de Lote × Validación)")
+            df_inter_ab = (
+                df_exp.groupby(["A_etiqueta", "B_etiqueta"], as_index=False)["tiempo_ejecucion_ms"]
+                .mean()
+                .round(2)
+            )
+            fig_ab = px.line(
+                df_inter_ab,
+                x="A_etiqueta",
+                y="tiempo_ejecucion_ms",
+                color="B_etiqueta",
+                markers=True,
+                color_discrete_sequence=["#38BDF8", "#10B981"],
+                template="plotly_dark",
+            )
+            apply_dark_plotly_theme(fig_ab, height=360)
+            fig_ab.update_layout(
+                xaxis_title="Factor A: Tamaño de Lote",
+                yaxis_title="Tiempo Medio de Ejecución (ms / 1k regs)",
+            )
+            st.plotly_chart(fig_ab, width="stretch")
+
+        st.markdown("##### Tabla ANOVA Multifactorial ($2^3$ con $r=3$ réplicas, $N=24$ corridas)")
+        st.dataframe(df_anova, width="stretch")
+
+        st.divider()
+        st.markdown("##### Comparación Teórico-Práctica: Diseño Factorial Completo 2⁴ (16 corridas) vs Fraccionado 2⁴⁻¹ (8 corridas - Resolución IV)")
+        c24_1, c24_2 = st.columns([1.15, 1.0])
+        with c24_1:
+            st.markdown(
+                f"""
+                - **Nuevo Factor D evaluado:** `D_Cache_Memoria` (`-1`: Sin caché, `+1`: Caché en RAM).
+                - **Generador de la Fracción $2^{{4-1}}$:** `{comp_24['generador_fraccion']}` ({comp_24['resolucion']}).
+                - **Ahorro Experimental:** Reduce de **{comp_24['corridas_con_3_replicas_completo']} corridas** ($16 \\times 3$) a **{comp_24['corridas_con_3_replicas_fraccionado']} corridas** ($8 \\times 3$), logrando un **ahorro del {comp_24['ahorro_experimental_pct']}%** en tiempo y cómputo.
+                - **Estructura de Alias:** `{', '.join(comp_24['estructura_alias_principales'])}`
+                """
+            )
+        with c24_2:
+            st.dataframe(comp_24["matriz_fraccionada_2_4_1_df"], width="stretch")
 
 # ==============================================================================
 # PESTAÑA 4: OPTIMIZACIÓN E3, SELLO TDL, PUERTA EN VIVO Y PLANES COMERCIALES B2B
