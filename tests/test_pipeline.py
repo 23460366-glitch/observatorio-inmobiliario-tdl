@@ -356,6 +356,15 @@ def test_e3_optimization_benchmark_and_svg_map():
     assert app_code.index("Simulador Comercial What-If a 24 Meses") < app_code.index(
         "⚙️ Ver Experimento Factorial 2³ y Tabla ANOVA (Evidencia de Ingeniería E2)"
     )
+    assert "04 • Sello TDL, Demo en Vivo y Planes B2B" in app_code
+    assert "▶️ Simular Llegada de Nuevos Datos (con registros corruptos)" in app_code
+    assert "⚡ Auditoría de Optimización del Pipeline E3 (Antes vs. Después)" in app_code
+    assert "PLAN 01 • ASESOR INDEPENDIENTE" in app_code
+    assert "PLAN 02 • AGENCIA / AMPI" in app_code
+    assert "PLAN 03 • DESARROLLADORA CORPORATIVA" in app_code
+    assert app_code.index("Certificado Oficial Sello Trusted Data Lab") < app_code.index(
+        "⚡ Auditoría de Optimización del Pipeline E3 (Antes vs. Después)"
+    )
     assert "color: #0F172A" not in app_code, "No deben quedar títulos en azul marino oscuro (#0F172A) sobre fondo oscuro"
 
 
