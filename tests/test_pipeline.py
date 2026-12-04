@@ -301,6 +301,15 @@ def test_e3_optimization_benchmark_and_svg_map():
     for forbidden_emoji in ("🛰️", "🗺️", "🏙️", "🧭", "🌴", "🇲🇽", "🏪", "🚇", "📍", "🌎", "📊", "💡"):
         assert forbidden_emoji not in mapa_html, f"Emoji no permitido en el mapa E2: {forbidden_emoji}"
 
+    app_code = (BASE_DIR / "tablero/app.py").read_text(encoding="utf-8")
+    assert "height=520" in app_code
+    assert "#38BDF8" in app_code
+    assert "#10B981" in app_code
+    assert "🔬 Mostrar comparativa de los 4 modelos estadísticos (SES, Holt, Holt-Winters y SARIMA)" in app_code
+    assert "¿Qué significa esto para tu inversión?" in app_code
+    assert "📊 Ver validación estadística de modelos (Evidencia E1 para Auditoría)" in app_code
+    assert "color: #0F172A" not in app_code, "No deben quedar títulos en azul marino oscuro (#0F172A) sobre fondo oscuro"
+
 
 def test_entrypoints_and_zero_hardcoded_secrets():
     """Ejecuta los entrypoints principales y audita que no existan API keys ni secretos hardcodeados en el código."""

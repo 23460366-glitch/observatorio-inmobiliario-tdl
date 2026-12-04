@@ -1,6 +1,6 @@
 {
   "entregable": "E3 — Optimización Medida del Pipeline (Antes vs. Después)",
-  "fecha_medicion_utc": "2026-11-28T06:17:01.202871+00:00",
+  "fecha_medicion_utc": "2026-12-04T17:21:41.509469+00:00",
   "n_registros_evaluados_por_corrida": 2163,
   "n_corridas_repetidas": 2,
   "tecnicas_aplicadas": [
@@ -11,16 +11,16 @@
     "Downcasting de tipos numéricos (float64 -> float32, int64 -> int16) y codificación category + reducción columnar"
   ],
   "metricas_tiempo_ms": {
-    "media_antes_ms": 6534.47,
-    "media_despues_ms": 1005.46,
-    "p95_antes_ms": 6741.63,
-    "p95_despues_ms": 1057.88,
-    "reduccion_tiempo_pct": 84.61,
-    "speedup_factor_x": 6.5
+    "media_antes_ms": 2425.8,
+    "media_despues_ms": 473.86,
+    "p95_antes_ms": 2484.19,
+    "p95_despues_ms": 495.8,
+    "reduccion_tiempo_pct": 80.47,
+    "speedup_factor_x": 5.12
   },
   "metricas_memoria": {
-    "tracemalloc_pico_antes_mib": 9.494,
-    "tracemalloc_pico_despues_mib": 2.561,
+    "tracemalloc_pico_antes_mib": 9.492,
+    "tracemalloc_pico_despues_mib": 2.56,
     "reduccion_pico_heap_pct": 73.03,
     "dataframe_ram_antes_kib": 4110.08,
     "dataframe_ram_despues_kib": 222.61,
@@ -51,28 +51,28 @@
   "tabla_comparativa": [
     {
       "dimension": "Tiempo de Ejecución Medio (ms)",
-      "antes_pipeline_base": 6534.47,
-      "despues_pipeline_optimizado_e3": 1005.46,
+      "antes_pipeline_base": 2425.8,
+      "despues_pipeline_optimizado_e3": 473.86,
       "unidad": "ms",
-      "mejora_absoluta": 5529.01,
-      "mejora_relativa_pct": 84.61,
-      "factor_mejora": "6.5x más rápido"
+      "mejora_absoluta": 1951.94,
+      "mejora_relativa_pct": 80.47,
+      "factor_mejora": "5.12x más rápido"
     },
     {
       "dimension": "Latencia P95 del Lote Completo (ms)",
-      "antes_pipeline_base": 6741.63,
-      "despues_pipeline_optimizado_e3": 1057.88,
+      "antes_pipeline_base": 2484.19,
+      "despues_pipeline_optimizado_e3": 495.8,
       "unidad": "ms",
-      "mejora_absoluta": 5683.75,
-      "mejora_relativa_pct": 84.31,
-      "factor_mejora": "6.37x menor P95"
+      "mejora_absoluta": 1988.39,
+      "mejora_relativa_pct": 80.04,
+      "factor_mejora": "5.01x menor P95"
     },
     {
       "dimension": "Memoria Dinámica Pico (tracemalloc Heap)",
-      "antes_pipeline_base": 9.494,
-      "despues_pipeline_optimizado_e3": 2.561,
+      "antes_pipeline_base": 9.492,
+      "despues_pipeline_optimizado_e3": 2.56,
       "unidad": "MiB",
-      "mejora_absoluta": 6.933,
+      "mejora_absoluta": 6.932,
       "mejora_relativa_pct": 73.03,
       "factor_mejora": "-73.03% pico Heap"
     },
