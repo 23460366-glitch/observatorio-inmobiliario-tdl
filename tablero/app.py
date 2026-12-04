@@ -438,8 +438,9 @@ def apply_dark_plotly_theme(fig: go.Figure, height: int) -> go.Figure:
 @st.cache_data(show_spinner=False)
 def load_regional_analytics(region_key: str):
     is_colima = region_key.startswith("Colima")
+    is_zmg = region_key.startswith("Guadalajara")
     is_all = region_key.startswith("Todas")
-    reg_code = "COLIMA" if is_colima else "ZMVM"
+    reg_code = "COLIMA" if is_colima else ("GUADALAJARA" if is_zmg else "ZMVM")
 
     e1_res = run_time_series_forecasting_e1(horizon_months=12, region=reg_code)
     e2_fact = run_factorial_experiment_2k()
@@ -455,10 +456,19 @@ def load_regional_analytics(region_key: str):
     df_geo_zmvm["region"] = "ZMVM"
     df_geo_col = pd.read_csv(ROOT_DIR / "data/gold/inmobiliario/oro_colima_zm.csv")
     df_geo_col["region"] = "Colima-VdeA"
+    df_geo_zmg = pd.read_csv(ROOT_DIR / "data/gold/inmobiliario/oro_guadalajara_zmg.csv")
+    df_geo_zmg["region"] = "Guadalajara-ZMG"
 
-    if is_colima:
-        df_geo_gold = df_geo_col
-        df_silver = pd.read_csv(ROOT_DIR / "data/silver/inmobiliario/rentas_colima_plata_limpio.csv")
+    if is_colima or is_zmg:
+        df_geo_gold = df_geo_col if is_colima else df_geo_zmg
+        df_silver = pd.read_csv(
+            ROOT_DIR
+            / (
+                "data/silver/inmobiliario/rentas_colima_plata_limpio.csv"
+                if is_colima
+                else "data/silver/inmobiliario/rentas_guadalajara_plata_limpio.csv"
+            )
+        )
         df_whatif = (
             df_silver.groupby(
                 ["modalidad_contrato", "descuento_contrato_pct", "subzona_id", "subzona_nombre"],
@@ -493,10 +503,14 @@ def load_regional_analytics(region_key: str):
             "denue_unidades_buffer_500m",
             "indice_accesibilidad_urbana_0_100",
         ]
-        df_geo_gold = pd.concat([df_geo_zmvm[common_geo_cols], df_geo_col[common_geo_cols]], ignore_index=True)
+        df_geo_gold = pd.concat(
+            [df_geo_zmvm[common_geo_cols], df_geo_zmg[common_geo_cols], df_geo_col[common_geo_cols]],
+            ignore_index=True,
+        )
         df_s_zmvm = pd.read_csv(ROOT_DIR / "data/silver/inmobiliario/rentas_zmvm_plata_geolocalizado_e2.csv")
+        df_s_zmg = pd.read_csv(ROOT_DIR / "data/silver/inmobiliario/rentas_guadalajara_plata_limpio.csv")
         df_s_col = pd.read_csv(ROOT_DIR / "data/silver/inmobiliario/rentas_colima_plata_limpio.csv")
-        df_silver = pd.concat([df_s_zmvm, df_s_col], ignore_index=True)
+        df_silver = pd.concat([df_s_zmvm, df_s_zmg, df_s_col], ignore_index=True)
         df_whatif = pd.read_csv(ROOT_DIR / "data/gold/inmobiliario/oro_e2_simulacion_whatif_24m.csv")
     else:
         df_geo_gold = df_geo_zmvm
@@ -525,11 +539,12 @@ with st.sidebar:
         "Región de Análisis Activa:",
         options=[
             "ZMVM (CDMX/Edomex)",
+            "Guadalajara – ZMG (Jalisco)",
             "Colima – Villa de Álvarez",
             "Todas las regiones (Vista Nacional)",
         ],
         index=0,
-        help="Sincroniza dinámicamente la cámara 3D de PyDeck, el enfoque del mapa satelital maestro Folium (`mapa_interactivo_zmvm.html`), los KPIs, pronósticos SARIMA y simuladores What-If.",
+        help="Sincroniza dinámicamente el enfoque del mapa satelital maestro Folium (`mapa_interactivo_zmvm.html`), la cámara 3D de PyDeck, los KPIs, pronósticos SARIMA y simuladores What-If.",
     )
 
     st.markdown(
@@ -553,11 +568,14 @@ with st.sidebar:
     )
 
 is_colima_mode = region_seleccionada.startswith("Colima")
+is_zmg_mode = region_seleccionada.startswith("Guadalajara")
 is_all_regions_mode = region_seleccionada.startswith("Todas")
 if is_colima_mode:
     region_titulo_corto = "ZM de Colima – Villa de Álvarez"
+elif is_zmg_mode:
+    region_titulo_corto = "Guadalajara – ZMG (Jalisco)"
 elif is_all_regions_mode:
-    region_titulo_corto = "Todas las Regiones (ZMVM + Colima – Villa de Álvarez)"
+    region_titulo_corto = "Todas las Regiones (ZMVM + Guadalajara + Colima)"
 else:
     region_titulo_corto = "ZMVM (CDMX y Área Conurbada)"
 
@@ -587,7 +605,7 @@ st.markdown(
         </div>
         <div class="tdl-hero-meta-box">
             <div style="font-size:10.5px;font-weight:700;color:#38BDF8;letter-spacing:0.6px;text-transform:uppercase;">Edición Académica &amp; Comercial B2B</div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#F8FAFC;margin-top:3px;">24 Zonas • 2,155 Inmuebles</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#F8FAFC;margin-top:3px;">32 Zonas • 3,019 Inmuebles</div>
             <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">100% Linaje SHA-256 • Costo $0 USD</div>
         </div>
     </div>
@@ -878,7 +896,11 @@ with tab2:
         col_n = str(feat["properties"].get("colonia", ""))
         lat_c = float(feat["properties"].get("lat_centroide", 19.4))
         lon_c = float(feat["properties"].get("lon_centroide", -99.1))
-        elev = round(p_v * 5.5, 1) if reg_f == "ZMVM" else round(p_v * 9.5, 1)
+        elev = (
+            round(p_v * 5.5, 1)
+            if reg_f == "ZMVM"
+            else (round(p_v * 6.8, 1) if reg_f == "Guadalajara-ZMG" else round(p_v * 9.5, 1))
+        )
         feat["properties"]["elevation_m"] = elev
         feat["properties"]["renta_70m2_str"] = f"${p_v * 70.0:,.0f} MXN/mes"
         text_labels_data.append(
@@ -887,11 +909,23 @@ with tab2:
                 "label": f"{col_n} | ${p_v:,.0f}/m²",
             }
         )
-        if (reg_f == "ZMVM" and p_v >= 500) or (reg_f == "Colima-VdeA" and p_v >= 210):
+        if (
+            (reg_f == "ZMVM" and p_v >= 500)
+            or (reg_f == "Guadalajara-ZMG" and p_v >= 355)
+            or (reg_f == "Colima-VdeA" and p_v >= 210)
+        ):
             feat["properties"]["fill_rgb"] = [239, 68, 68, 190]
-        elif (reg_f == "ZMVM" and p_v >= 430) or (reg_f == "Colima-VdeA" and p_v >= 185):
+        elif (
+            (reg_f == "ZMVM" and p_v >= 430)
+            or (reg_f == "Guadalajara-ZMG" and p_v >= 300)
+            or (reg_f == "Colima-VdeA" and p_v >= 185)
+        ):
             feat["properties"]["fill_rgb"] = [249, 115, 22, 190]
-        elif (reg_f == "ZMVM" and p_v >= 340) or (reg_f == "Colima-VdeA" and p_v >= 165):
+        elif (
+            (reg_f == "ZMVM" and p_v >= 340)
+            or (reg_f == "Guadalajara-ZMG" and p_v >= 250)
+            or (reg_f == "Colima-VdeA" and p_v >= 165)
+        ):
             feat["properties"]["fill_rgb"] = [234, 179, 8, 190]
         else:
             feat["properties"]["fill_rgb"] = [6, 182, 212, 190]
@@ -901,14 +935,19 @@ with tab2:
             latitude=19.245, longitude=-103.725, zoom=12.6, pitch=48, bearing=-15
         )
         folium_init_js = "setTimeout(function(){ var m = Object.values(window).find(v => v && v._leaflet_id && v.flyTo); if(m) m.flyTo([19.245, -103.725], 13, {animate:true, duration:1.2}); }, 450);"
+    elif is_zmg_mode:
+        active_view_state = pdk.ViewState(
+            latitude=20.676, longitude=-103.347, zoom=11.9, pitch=48, bearing=-14
+        )
+        folium_init_js = "setTimeout(function(){ var m = Object.values(window).find(v => v && v._leaflet_id && v.flyTo); if(m) m.flyTo([20.676, -103.347], 12, {animate:true, duration:1.2}); }, 450);"
     elif is_all_regions_mode:
         active_view_state = pdk.ViewState(
-            latitude=19.34, longitude=-101.45, zoom=6.3, pitch=35, bearing=0
+            latitude=19.95, longitude=-101.45, zoom=6.1, pitch=35, bearing=0
         )
-        folium_init_js = "setTimeout(function(){ var m = Object.values(window).find(v => v && v._leaflet_id && v.fitBounds); if(m) m.fitBounds([[19.20, -103.80], [19.55, -99.10]]); }, 450);"
+        folium_init_js = "setTimeout(function(){ var m = Object.values(window).find(v => v && v._leaflet_id && v.fitBounds); if(m) m.fitBounds([[19.20, -103.80], [20.78, -99.10]]); }, 450);"
     else:
         active_view_state = pdk.ViewState(
-            latitude=19.415, longitude=-99.165, zoom=11.6, pitch=48, bearing=-12
+            latitude=19.415, longitude=-99.165, zoom=11.8, pitch=48, bearing=-12
         )
         folium_init_js = ""
 
@@ -954,9 +993,28 @@ with tab2:
         else [tile_layer_sat, geojson_3d_layer, text_3d_layer]
     )
 
-    col_3d, col_2d = st.columns([1.0, 1.28])
-    with col_3d:
-        st.caption("**Vista Volumétrica 3D Sincronizada (`PyDeck` — 24 Zonas Unificadas)**")
+    # Mapas en ANCHO COMPLETO mediante sub-pestañas limpias (sin columnas apretadas ni cuadros superpuestos)
+    subtab_2d, subtab_3d = st.tabs(
+        [
+            "🛰️ Mapa Satelital Interactivo (2D)",
+            "🏙️ Vista Volumétrica (3D)",
+        ]
+    )
+    with subtab_2d:
+        st.caption(
+            "Usa los botones desplegables compactos **`Ir a ciudad`** y **`Leyenda`** en la barra superior del mapa o haz clic en cualquier polígono para consultar renta de depto. 70 m² y Yield. Las etiquetas `$/m²` aparecen automáticamente al hacer zoom (`>= 12`)."
+        )
+        map_html_path = ROOT_DIR / "docs/E2/mapa_interactivo_zmvm.html"
+        if map_html_path.exists():
+            raw_html = map_html_path.read_text(encoding="utf-8")
+            if folium_init_js:
+                raw_html = raw_html.replace("</body>", f"<script>{folium_init_js}</script></body>")
+            components.html(raw_html, height=660, scrolling=False)
+
+    with subtab_3d:
+        st.caption(
+            "Vista 3D extruida en ancho completo (`PyDeck` — 32 zonas unificadas en ZMVM, Guadalajara y Colima). Mantén presionado `Ctrl + clic` para rotar la inclinación."
+        )
         st.pydeck_chart(
             pdk.Deck(
                 layers=pdk_layers,
@@ -973,16 +1031,9 @@ with tab2:
                     "Transporte / Vialidad: <b>{estacion_transporte_principal}</b></div>",
                     "style": {"backgroundColor": "#0B1120", "color": "#F8FAFC", "fontSize": "12px", "borderRadius": "10px"},
                 },
-            )
+            ),
+            height=620,
         )
-    with col_2d:
-        st.caption("**Mapa Maestro Satelital Híbrido (`docs/E2/mapa_interactivo_zmvm.html` — Íconos SVG Figma & Botones `Fly-To`)**")
-        map_html_path = ROOT_DIR / "docs/E2/mapa_interactivo_zmvm.html"
-        if map_html_path.exists():
-            raw_html = map_html_path.read_text(encoding="utf-8")
-            if folium_init_js:
-                raw_html = raw_html.replace("</body>", f"<script>{folium_init_js}</script></body>")
-            components.html(raw_html, height=565, scrolling=False)
 
     df_geo_filt = df_geo_gold[
         (df_geo_gold["alcaldia_municipio"].isin(alcaldias_sel))
@@ -1177,7 +1228,7 @@ with tab3:
             options=sorted(df_whatif["subzona_nombre"].unique().tolist()),
         )
     with s_col2:
-        default_rent = 14500.0 if is_colima_mode else 26000.0
+        default_rent = 14500.0 if is_colima_mode else (21500.0 if is_zmg_mode else 26000.0)
         renta_base_input = st.number_input(
             "Renta Mensual de Lista del Inmueble ($ MXN):",
             min_value=5000.0,
@@ -1467,19 +1518,21 @@ with tab4:
     datasheet_path = ROOT_DIR / "docs/E3/datasheet.md"
     datasheet_bytes = datasheet_path.read_bytes() if datasheet_path.exists() else b""
 
+    reg_slug = "colima" if is_colima_mode else ("guadalajara" if is_zmg_mode else "zmvm")
+    reg_short_dl = "Colima" if is_colima_mode else ("Guadalajara" if is_zmg_mode else "ZMVM")
     dl_col1, dl_col2, dl_col3, dl_col4 = st.columns(4)
     with dl_col1:
         st.download_button(
-            label=f"Descargar Capa Plata ({'Colima' if is_colima_mode else 'ZMVM'}) (CSV)",
+            label=f"Descargar Capa Plata ({reg_short_dl}) (CSV)",
             data=df_silver.to_csv(index=False).encode("utf-8"),
-            file_name=f"observatorio_plata_{'colima' if is_colima_mode else 'zmvm'}.csv",
+            file_name=f"observatorio_plata_{reg_slug}.csv",
             mime="text/csv",
         )
     with dl_col2:
         st.download_button(
-            label=f"Descargar Cubo Oro GIS ({'Colima' if is_colima_mode else 'ZMVM'}) (CSV)",
+            label=f"Descargar Cubo Oro GIS ({reg_short_dl}) (CSV)",
             data=df_geo_gold.to_csv(index=False).encode("utf-8"),
-            file_name=f"observatorio_oro_geoespacial_{'colima' if is_colima_mode else 'zmvm'}.csv",
+            file_name=f"observatorio_oro_geoespacial_{reg_slug}.csv",
             mime="text/csv",
         )
     with dl_col3:

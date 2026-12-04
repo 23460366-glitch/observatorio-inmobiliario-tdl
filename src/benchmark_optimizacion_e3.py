@@ -42,18 +42,22 @@ def _load_combined_raw_records() -> Tuple[List[Dict[str, Any]], List[Dict[str, A
     macro_raw = json.loads((BRONZE_DIR / "macro_banxico_inegi_36m.json").read_text(encoding="utf-8"))
 
     listings = list(zmvm_raw["ofertas_crudas_bronce"])
-    colima_path = BRONZE_DIR / "rentas_colima_historico_36m.json"
-    if colima_path.exists():
-        colima_raw = json.loads(colima_path.read_text(encoding="utf-8"))
-        for r in colima_raw.get("ofertas_crudas_bronce", []):
-            rec_copy = dict(r)
-            rec_copy.setdefault("alcaldia_municipio", rec_copy.get("municipio", "Colima"))
-            rec_copy.setdefault("modalidad_contrato", "tradicional_12m")
-            rec_copy.setdefault("descuento_contrato_pct", 0.0)
-            rec_copy.setdefault("estacionamientos", 1)
-            rec_copy.setdefault("antiguedad_anios", 6)
-            rec_copy.setdefault("dias_vacancia_observados", 18)
-            listings.append(rec_copy)
+    for regional_fname, default_muni in (
+        ("rentas_colima_historico_36m.json", "Colima"),
+        ("rentas_guadalajara_historico_36m.json", "Guadalajara"),
+    ):
+        reg_path = BRONZE_DIR / regional_fname
+        if reg_path.exists():
+            reg_raw = json.loads(reg_path.read_text(encoding="utf-8"))
+            for r in reg_raw.get("ofertas_crudas_bronce", []):
+                rec_copy = dict(r)
+                rec_copy.setdefault("alcaldia_municipio", rec_copy.get("municipio", default_muni))
+                rec_copy.setdefault("modalidad_contrato", "tradicional_12m")
+                rec_copy.setdefault("descuento_contrato_pct", 0.0)
+                rec_copy.setdefault("estacionamientos", 1)
+                rec_copy.setdefault("antiguedad_anios", 6)
+                rec_copy.setdefault("dias_vacancia_observados", 18)
+                listings.append(rec_copy)
 
     return listings, list(macro_raw["series_mensuales"])
 

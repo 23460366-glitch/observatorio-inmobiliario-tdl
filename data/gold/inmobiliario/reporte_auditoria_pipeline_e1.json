@@ -1,6 +1,6 @@
 {
-  "pipeline": "Observatorio Inmobiliario ZMVM & Colima — Pipeline E1 (Bronce -> Plata -> Oro)",
-  "executed_at_utc": "2026-12-02T00:39:25.314993+00:00",
+  "pipeline": "Observatorio Inmobiliario ZMVM, Colima & Guadalajara — Pipeline E1 (Bronce -> Plata -> Oro)",
+  "executed_at_utc": "2026-12-04T17:36:20.784481+00:00",
   "integracion_y_conflictos": {
     "total_registros_bronce": 1299,
     "total_periodos_macro": 36,
@@ -114,6 +114,12 @@
     "total_registros_colima_plata": 864,
     "colonias_validadas": 8,
     "periodos_mensuales": 36,
-    "archivo_plata_colima": "data/silver/inmobiliario/rentas_colima_plata_limpio.csv"
+    "archivo_plata_colima": "data\\silver\\inmobiliario\\rentas_colima_plata_limpio.csv"
+  },
+  "expansion_regional_guadalajara": {
+    "total_registros_guadalajara_plata": 864,
+    "colonias_validadas": 8,
+    "periodos_mensuales": 36,
+    "archivo_plata_guadalajara": "data\\silver\\inmobiliario\\rentas_guadalajara_plata_limpio.csv"
   }
 }

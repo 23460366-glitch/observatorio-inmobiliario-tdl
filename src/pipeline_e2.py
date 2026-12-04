@@ -1064,6 +1064,14 @@ def generate_cartographic_visualizations(
             elif precio_m2 >= 165:
                 return "#EAB308"  # Ámbar Consolidado (Esmeralda Sur / Real Bugambilias)
             return "#06B6D4"      # Turquesa Alto Yield (Zona Universidad UdeC / Centro Colima)
+        if region_code == "Guadalajara-ZMG":
+            if precio_m2 >= 355:
+                return "#EF4444"  # Rojo Prime Poniente ZMG (Puerta de Hierro / Andares, Providencia)
+            elif precio_m2 >= 300:
+                return "#F97316"  # Naranja Cosmopolita / Consolidado (Colonia Americana, Valle Real)
+            elif precio_m2 >= 250:
+                return "#EAB308"  # Ámbar Residencial Consolidado (Chapalita, Ciudad del Sol)
+            return "#06B6D4"      # Turquesa Alto Yield Conectado Mi Tren L3 (Zapopan & Tlaquepaque Centro)
         if precio_m2 >= 500:
             return "#EF4444"  # Rojo coral brillante sobre satélite (Prime >= $500/m2)
         elif precio_m2 >= 430:
@@ -1092,7 +1100,7 @@ def generate_cartographic_visualizations(
 
     # 1) Primero agregamos la Capa de Radios de 500m DENUE (en el fondo, con interactive=False para NO bloquear clics)
     fg_buffers_denue = folium.FeatureGroup(
-        name=f"{svg_icons['store']} Equipamiento Económico DENUE (Radios 500m INEGI - ZMVM & Colima)", show=True
+        name=f"{svg_icons['store']} Equipamiento Económico DENUE (Radios 500m INEGI - 3 Regiones)", show=True
     )
     for _, row in gdf_unified.iterrows():
         folium.Circle(
@@ -1109,9 +1117,9 @@ def generate_cartographic_visualizations(
     fg_buffers_denue.add_to(m)
 
     # 2) Capa de Polígonos Coropléticos Unificados (Por encima de los radios DENUE para recibir todos los clics)
-    #    con Etiqueta Fija de Precio (`permanent=True, direction="center"`) y Tarjeta Popup Completa al hacer clic
+    #    con Etiqueta Fija de Precio (`permanent=True, direction="center"`) visible solo en zoom >= 12
     fg_poligonos_unificados = folium.FeatureGroup(
-        name=f"{svg_icons['layers']} Polígonos Coropléticos Unificados ZMVM + Colima-VdeA ($/m² y Yield)", show=True
+        name=f"{svg_icons['layers']} Polígonos Coropléticos Unificados ZMVM + GDL + Colima ($/m² y Yield)", show=True
     )
     features_colonias_search: List[Dict[str, Any]] = []
 
@@ -1223,12 +1231,12 @@ def generate_cartographic_visualizations(
         },
     ).add_to(m)
 
-    # Buscador interactivo de colonias de ambas regiones (folium.plugins.Search — texto limpio sin emojis)
+    # Buscador interactivo de colonias de las 3 regiones (inicia colapsado para no tapar el mapa)
     Search(
         layer=search_geojson_layer,
         geom_type="Polygon",
-        placeholder="Buscar colonia o municipio en ZMVM o Colima (ej. Polanco, Roma, Esmeralda Norte)...",
-        collapsed=False,
+        placeholder="Buscar colonia en ZMVM, Guadalajara o Colima (ej. Polanco, Providencia, Esmeralda Norte)...",
+        collapsed=True,
         search_label="search_label",
         weight=3,
         position="topleft",
@@ -1236,7 +1244,7 @@ def generate_cartographic_visualizations(
 
     # 3) Cluster Unificado de Estaciones de Transporte Masivo y Nodos Viales (OpenStreetMap)
     fg_transporte_cluster = MarkerCluster(
-        name=f"{svg_icons['transit']} Estaciones de Transporte y Nodos Viales (OSM - ZMVM & Colima)",
+        name=f"{svg_icons['transit']} Estaciones de Transporte y Nodos Viales (OSM - ZMVM, GDL & Colima)",
         options={"maxClusterRadius": 28, "disableClusteringAtZoom": 13},
     )
     for _, est in gdf_nodos_unified.iterrows():
@@ -1263,7 +1271,8 @@ def generate_cartographic_visualizations(
         ).add_to(fg_transporte_cluster)
     fg_transporte_cluster.add_to(m)
 
-    folium.LayerControl(collapsed=False, position="topright").add_to(m)
+    # Control de capas colapsado por defecto como ícono compacto en esquina superior derecha
+    folium.LayerControl(collapsed=True, position="topright").add_to(m)
 
     # Tipografía Figma (Plus Jakarta Sans + JetBrains Mono), estilos ejecutivos de tarjetas/controles y script de zoom
     fonts_head_html = """
@@ -1460,21 +1469,56 @@ def generate_cartographic_visualizations(
         .leaflet-control-search .search-input::placeholder {{
             color: #94A3B8 !important;
         }}
-        /* Tarjetas flotantes Fly-To y Leyenda */
-        .tdl-fly-panel {{
+        /* Barra superior ultra-delgada con botones colapsables (inician cerrados para despejar 100% el mapa) */
+        .tdl-topbar {{
             position: fixed;
-            top: 128px;
-            left: 12px;
-            width: 256px;
-            background: rgba(11, 17, 32, 0.94);
-            color: #F8FAFC;
-            border: 1px solid rgba(56, 189, 248, 0.38);
-            border-radius: 12px;
-            box-shadow: 0 12px 28px rgba(2, 6, 23, 0.50);
-            padding: 12px 13px;
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            top: 12px;
+            left: 56px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
             z-index: 9999;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }}
+        .tdl-dropdown-wrap {{
+            position: relative;
+        }}
+        .tdl-pill-trigger {{
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(11, 17, 32, 0.92);
+            color: #F8FAFC;
+            border: 1px solid rgba(56, 189, 248, 0.48);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+            backdrop-filter: blur(8px);
+            transition: all 0.16s ease;
+        }}
+        .tdl-pill-trigger:hover {{
+            background: rgba(30, 41, 59, 0.96);
+            border-color: #38BDF8;
+        }}
+        .tdl-dropdown-card {{
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: rgba(11, 17, 32, 0.95);
+            color: #F8FAFC;
+            border: 1px solid rgba(56, 189, 248, 0.36);
+            border-radius: 12px;
+            box-shadow: 0 14px 32px rgba(2, 6, 23, 0.58);
+            padding: 12px 14px;
             backdrop-filter: blur(10px);
+        }}
+        .tdl-dropdown-card.tdl-open {{
+            display: block;
         }}
         .tdl-fly-title {{
             display: flex;
@@ -1483,8 +1527,8 @@ def generate_cartographic_visualizations(
             font-size: 10.5px;
             font-weight: 800;
             color: #38BDF8;
-            margin-bottom: 9px;
-            letter-spacing: 0.65px;
+            margin-bottom: 8px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
         }}
         .tdl-fly-btn {{
@@ -1502,30 +1546,32 @@ def generate_cartographic_visualizations(
             font-size: 12px;
             font-weight: 600;
             text-align: left;
-            transition: all 0.18s ease;
+            transition: all 0.16s ease;
         }}
         .tdl-fly-btn:hover {{
-            background: rgba(51, 65, 85, 0.95);
+            background: rgba(51, 65, 85, 0.96);
             border-color: #38BDF8;
-            transform: translateY(-1px);
-        }}
-        .tdl-legend-panel {{
-            position: fixed;
-            bottom: 22px;
-            left: 18px;
-            width: 358px;
-            background: rgba(11, 17, 32, 0.93);
-            color: #F8FAFC;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 13px;
-            box-shadow: 0 14px 32px rgba(2, 6, 23, 0.52);
-            padding: 14px 16px;
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            z-index: 9999;
-            backdrop-filter: blur(10px);
         }}
     </style>
     <script>
+        function toggleTdlDropdown(panelId) {{
+            var panels = ["tdl-fly-dropdown", "tdl-legend-dropdown"];
+            panels.forEach(function(id) {{
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (id === panelId) {{
+                    el.classList.toggle("tdl-open");
+                }} else {{
+                    el.classList.remove("tdl-open");
+                }}
+            }});
+        }}
+        function closeTdlDropdowns() {{
+            ["tdl-fly-dropdown", "tdl-legend-dropdown"].forEach(function(id) {{
+                var el = document.getElementById(id);
+                if (el) el.classList.remove("tdl-open");
+            }});
+        }}
         document.addEventListener("DOMContentLoaded", function() {{
             setTimeout(function() {{
                 var mapObj = {map_js_var};
@@ -1533,54 +1579,70 @@ def generate_cartographic_visualizations(
                 function syncZoneTooltipsWithZoom() {{
                     var z = mapObj.getZoom();
                     var container = mapObj.getContainer();
-                    if (z < 11) {{
+                    if (z < 12) {{
                         container.classList.add("tdl-hide-tooltips");
                     }} else {{
                         container.classList.remove("tdl-hide-tooltips");
                     }}
                 }}
                 mapObj.on("zoomend", syncZoneTooltipsWithZoom);
+                mapObj.on("click", closeTdlDropdowns);
                 syncZoneTooltipsWithZoom();
             }}, 250);
         }});
     </script>
-    <div class="tdl-fly-panel">
-        <div class="tdl-fly-title">
-            {svg_icons['compass']} <span>NAVEGACIÓN RÁPIDA (FLY-TO)</span>
+    <div class="tdl-topbar">
+        <div class="tdl-dropdown-wrap">
+            <button type="button" class="tdl-pill-trigger" onclick="toggleTdlDropdown('tdl-fly-dropdown')">
+                {svg_icons['pin']} <span>Ir a ciudad</span> <span style="color:#38BDF8;font-size:10px;">▾</span>
+            </button>
+            <div id="tdl-fly-dropdown" class="tdl-dropdown-card" style="width: 262px;">
+                <div class="tdl-fly-title">
+                    {svg_icons['compass']} <span>SELECCIONAR REGIÓN (FLY-TO)</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <button type="button" class="tdl-fly-btn" onclick="{map_js_var}.flyTo([19.415, -99.165], 12, {{animate: true, duration: 1.6}}); closeTdlDropdowns();">
+                        {svg_icons['nav_sky']} <span>ZMVM (CDMX / Edomex)</span>
+                    </button>
+                    <button type="button" class="tdl-fly-btn" onclick="{map_js_var}.flyTo([20.676, -103.347], 12, {{animate: true, duration: 1.6}}); closeTdlDropdowns();">
+                        {svg_icons['award']} <span>Guadalajara – ZMG (Jalisco)</span>
+                    </button>
+                    <button type="button" class="tdl-fly-btn" onclick="{map_js_var}.flyTo([19.245, -103.725], 13, {{animate: true, duration: 1.6}}); closeTdlDropdowns();">
+                        {svg_icons['nav_emerald']} <span>Colima – Villa de Álvarez</span>
+                    </button>
+                    <button type="button" class="tdl-fly-btn" onclick="{map_js_var}.fitBounds([[19.20, -103.80], [20.78, -99.10]], {{animate: true, duration: 1.6}}); closeTdlDropdowns();">
+                        {svg_icons['nav_indigo']} <span>Vista Nacional (3 Regiones)</span>
+                    </button>
+                </div>
+            </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-            <button class="tdl-fly-btn" onclick="{map_js_var}.flyTo([19.415, -99.165], 12, {{animate: true, duration: 1.6}});">
-                {svg_icons['nav_sky']} <span>ZMVM (CDMX / Edomex)</span>
-            </button>
-            <button class="tdl-fly-btn" onclick="{map_js_var}.flyTo([19.245, -103.725], 13, {{animate: true, duration: 1.6}});">
-                {svg_icons['nav_emerald']} <span>Colima – Villa de Álvarez</span>
-            </button>
-            <button class="tdl-fly-btn" onclick="{map_js_var}.fitBounds([[19.20, -103.80], [19.55, -99.10]], {{animate: true, duration: 1.6}});">
-                {svg_icons['nav_indigo']} <span>Vista Nacional (Ambas)</span>
-            </button>
-        </div>
-    </div>
 
-    <div class="tdl-legend-panel">
-        <div style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: #F8FAFC; margin-bottom: 2px;">
-            {svg_icons['satellite']} <span>Observatorio Maestro Unificado (ZMVM &amp; Colima)</span>
-        </div>
-        <div style="font-size: 10.5px; color: #94A3B8; margin-bottom: 10px; font-weight: 500;">
-            Esri WorldImagery • DENUE (INEGI) • OpenStreetMap (24 Zonas)
-        </div>
+        <div class="tdl-dropdown-wrap">
+            <button type="button" class="tdl-pill-trigger" style="border-color: rgba(148, 163, 184, 0.42);" onclick="toggleTdlDropdown('tdl-legend-dropdown')">
+                {svg_icons['info']} <span>Leyenda</span> <span style="color:#94A3B8;font-size:10px;">▾</span>
+            </button>
+            <div id="tdl-legend-dropdown" class="tdl-dropdown-card" style="width: 372px;">
+                <div style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: #F8FAFC; margin-bottom: 2px;">
+                    {svg_icons['satellite']} <span>Observatorio Maestro Unificado (32 Zonas)</span>
+                </div>
+                <div style="font-size: 10.5px; color: #94A3B8; margin-bottom: 10px; font-weight: 500;">
+                    Esri WorldImagery • DENUE (INEGI) • OpenStreetMap (ZMVM, Guadalajara &amp; Colima)
+                </div>
 
-        <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #38BDF8; margin-bottom: 6px; letter-spacing: 0.2px;">
-            {svg_icons['bar_chart']} <span>Escala Coroplética — Renta Promedio ($/m²)</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 4.5px; font-size: 10.5px; color: #E2E8F0; margin-bottom: 10px;">
-            <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#EF4444;border-radius:3px;flex-shrink:0;"></span><span><b>Prime (&ge;$500 ZMVM | &ge;$210 Colima):</b> Polanco, Esmeralda Norte</span></div>
-            <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#F97316;border-radius:3px;flex-shrink:0;"></span><span><b>Cosmopolita / Norte ($430+ ZMVM | $185+ Col):</b> Roma, La Comarca</span></div>
-            <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#EAB308;border-radius:3px;flex-shrink:0;"></span><span><b>Consolidado ($340+ ZMVM | $165+ Col):</b> Del Valle, Real Bugambilias</span></div>
-            <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#22C55E;border-radius:3px;flex-shrink:0;"></span><span><b>Residencial Medio ($290–$339 ZMVM):</b> Narvarte, S. Pedro Pinos</span></div>
-            <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#06B6D4;border-radius:3px;flex-shrink:0;"></span><span><b>Alto Yield (&lt;$290 ZMVM | UdeC Colima):</b> Sta. María, Zona Universidad</span></div>
-        </div>
-        <div style="display: flex; align-items: flex-start; gap: 6px; border-top: 1px solid rgba(148, 163, 184, 0.20); padding-top: 7px; font-size: 10px; color: #94A3B8; line-height: 1.45;">
-            {svg_icons['info']} <span>Haz clic en cualquier polígono para abrir su ficha ejecutiva (incluye renta estimada de depto. 70 m² y linaje SHA-256). Las etiquetas se ocultan automáticamente en zoom lejano (&lt;11).</span>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #38BDF8; margin-bottom: 6px; letter-spacing: 0.2px;">
+                    {svg_icons['bar_chart']} <span>Escala Coroplética — Renta Promedio ($/m²)</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 4.5px; font-size: 10.5px; color: #E2E8F0; margin-bottom: 10px;">
+                    <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#EF4444;border-radius:3px;flex-shrink:0;"></span><span><b>Prime (&ge;$500 ZMVM | &ge;$355 GDL | &ge;$210 Col):</b> Polanco, Andares, Esmeralda N.</span></div>
+                    <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#F97316;border-radius:3px;flex-shrink:0;"></span><span><b>Cosmopolita ($430+ ZMVM | $300+ GDL | $185+ Col):</b> Roma, Americana, La Comarca</span></div>
+                    <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#EAB308;border-radius:3px;flex-shrink:0;"></span><span><b>Consolidado ($340+ ZMVM | $250+ GDL | $165+ Col):</b> Del Valle, Chapalita, Bugambilias</span></div>
+                    <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#22C55E;border-radius:3px;flex-shrink:0;"></span><span><b>Residencial Medio ($290–$339 ZMVM):</b> Narvarte, San Pedro de los Pinos</span></div>
+                    <div style="display:flex;align-items:center;gap:7px;"><span style="width:11px;height:11px;background:#06B6D4;border-radius:3px;flex-shrink:0;"></span><span><b>Alto Yield (&lt;$290 ZMVM | &lt;$250 GDL | UdeC Col):</b> Tlaquepaque, Zona Universidad</span></div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 6px; border-top: 1px solid rgba(148, 163, 184, 0.20); padding-top: 7px; font-size: 10px; color: #94A3B8; line-height: 1.45;">
+                    {svg_icons['info']} <span>Haz clic en cualquier polígono para abrir su ficha ejecutiva (renta depto. 70 m² y linaje SHA-256). Las etiquetas de $/m² aparecen al acercar el zoom (&ge;12).</span>
+                </div>
+            </div>
         </div>
     </div>
     """
@@ -1712,6 +1774,114 @@ NODOS_VIALES_Y_EQUIPAMIENTO_COLIMA_OSM: List[Dict[str, Any]] = [
     {"id_nodo": "COL-OSM-06", "nombre": "Nodo Av. Niños Héroes / Oriente Colima", "tipo": "Vialidad Primaria", "lat": 19.2515, "lon": -103.7035},
 ]
 
+COLONIAS_GUADALAJARA_GEO_CATALOG: Dict[str, Dict[str, Any]] = {
+    "Puerta de Hierro / Andares": {
+        "municipio": "Zapopan",
+        "subzona_id": "ZMG_SZ1_PONIENTE_PRIME",
+        "cve_ageb_ref": "141200001184A",
+        "lat": 20.7088,
+        "lon": -103.4125,
+        "denue_unidades_500m": 310,
+        "escuelas_universidades_denue": 19,
+        "vialidad_principal_osm": "Blvd. Puerta de Hierro / Periférico Poniente",
+        "dist_vialidad_m": 210.0,
+        "perfil_comercial": "Distrito Financiero Prime & Lujo Vertical",
+    },
+    "Providencia": {
+        "municipio": "Guadalajara",
+        "subzona_id": "ZMG_SZ1_PONIENTE_PRIME",
+        "cve_ageb_ref": "140390001092A",
+        "lat": 20.6962,
+        "lon": -103.3818,
+        "denue_unidades_500m": 365,
+        "escuelas_universidades_denue": 24,
+        "vialidad_principal_osm": "Av. Rubén Darío / Corredor Av. Américas",
+        "dist_vialidad_m": 240.0,
+        "perfil_comercial": "Residencial Ejecutivo Alta Demanda & Servicios",
+    },
+    "Colonia Americana": {
+        "municipio": "Guadalajara",
+        "subzona_id": "ZMG_SZ2_CORREDOR_COSMOPOLITA",
+        "cve_ageb_ref": "140390001145A",
+        "lat": 20.6738,
+        "lon": -103.3688,
+        "denue_unidades_500m": 445,
+        "escuelas_universidades_denue": 28,
+        "vialidad_principal_osm": "Mi Tren L1 Juárez / Corredor Av. Chapultepec",
+        "dist_vialidad_m": 285.0,
+        "perfil_comercial": "Hub Cosmopolita, Cultural & Nómadas Digitales",
+    },
+    "Chapalita": {
+        "municipio": "Guadalajara",
+        "subzona_id": "ZMG_SZ2_CORREDOR_COSMOPOLITA",
+        "cve_ageb_ref": "140390001218A",
+        "lat": 20.6658,
+        "lon": -103.4015,
+        "denue_unidades_500m": 295,
+        "escuelas_universidades_denue": 21,
+        "vialidad_principal_osm": "Av. Guadalupe / Av. López Mateos",
+        "dist_vialidad_m": 230.0,
+        "perfil_comercial": "Tradición Residencial Consolidada & Gastronomía",
+    },
+    "Valle Real": {
+        "municipio": "Zapopan",
+        "subzona_id": "ZMG_SZ3_NORPONIENTE_CONSOLIDADO",
+        "cve_ageb_ref": "141200001263A",
+        "lat": 20.7285,
+        "lon": -103.4310,
+        "denue_unidades_500m": 210,
+        "escuelas_universidades_denue": 22,
+        "vialidad_principal_osm": "Av. Santa Margarita / Av. Servidor Público",
+        "dist_vialidad_m": 310.0,
+        "perfil_comercial": "Residencial Familiar Premium Norponiente",
+    },
+    "Ciudad del Sol": {
+        "municipio": "Zapopan",
+        "subzona_id": "ZMG_SZ3_NORPONIENTE_CONSOLIDADO",
+        "cve_ageb_ref": "141200001119A",
+        "lat": 20.6485,
+        "lon": -103.4055,
+        "denue_unidades_500m": 275,
+        "escuelas_universidades_denue": 18,
+        "vialidad_principal_osm": "Av. López Mateos Sur / Nodo Plaza del Sol",
+        "dist_vialidad_m": 195.0,
+        "perfil_comercial": "Comercial Consolidado & Conectividad Sur-Poniente",
+    },
+    "Zapopan Centro": {
+        "municipio": "Zapopan",
+        "subzona_id": "ZMG_SZ4_METROPOLITANA_ALTO_YIELD",
+        "cve_ageb_ref": "141200001001A",
+        "lat": 20.7214,
+        "lon": -103.3912,
+        "denue_unidades_500m": 390,
+        "escuelas_universidades_denue": 26,
+        "vialidad_principal_osm": "Mi Tren L3 Zapopan Centro / Av. Américas",
+        "dist_vialidad_m": 155.0,
+        "perfil_comercial": "Conectividad Masiva L3 & Alta Absorción",
+    },
+    "Tlaquepaque Centro": {
+        "municipio": "San Pedro Tlaquepaque",
+        "subzona_id": "ZMG_SZ4_METROPOLITANA_ALTO_YIELD",
+        "cve_ageb_ref": "140980001014A",
+        "lat": 20.6408,
+        "lon": -103.3118,
+        "denue_unidades_500m": 350,
+        "escuelas_universidades_denue": 20,
+        "vialidad_principal_osm": "Mi Tren L3 Tlaquepaque Centro / Blvd. Marcelino García",
+        "dist_vialidad_m": 270.0,
+        "perfil_comercial": "Vocación Turística, Comercial & Máximo Yield ZMG",
+    },
+}
+
+NODOS_TRANSPORTE_ZMG_OSM: List[Dict[str, Any]] = [
+    {"id_nodo": "ZMG-OSM-01", "nombre": "Estación Zapopan Centro (Mi Tren Línea 3)", "tipo": "Tren Ligero SITEUR L3", "lat": 20.7208, "lon": -103.3895},
+    {"id_nodo": "ZMG-OSM-02", "nombre": "Estación Juárez / Chapultepec (Mi Tren L1 & L2)", "tipo": "Tren Ligero SITEUR L1/L2", "lat": 20.6748, "lon": -103.3547},
+    {"id_nodo": "ZMG-OSM-03", "nombre": "Estación Tlaquepaque Centro (Mi Tren Línea 3)", "tipo": "Tren Ligero SITEUR L3", "lat": 20.6445, "lon": -103.3175},
+    {"id_nodo": "ZMG-OSM-04", "nombre": "Distrito Financiero Puerta de Hierro / Andares", "tipo": "Corredor Corporativo Primario", "lat": 20.7095, "lon": -103.4132},
+    {"id_nodo": "ZMG-OSM-05", "nombre": "Corredor Financiero Av. Américas / Providencia", "tipo": "Vialidad Primaria / Mi Tren L3", "lat": 20.6982, "lon": -103.3742},
+    {"id_nodo": "ZMG-OSM-06", "nombre": "Nodo Urbano Plaza del Sol / Av. López Mateos", "tipo": "Corredor Metropolitano", "lat": 20.6502, "lon": -103.4028},
+]
+
 
 def build_colima_geospatial_gold_and_map(
     gdf_colonias_zmvm: gpd.GeoDataFrame | None = None,
@@ -1818,12 +1988,104 @@ def build_colima_geospatial_gold_and_map(
     oro_colima_geojson_path = GOLD_DIR / "oro_geoespacial_colima.geojson"
     gdf_colima.to_file(oro_colima_geojson_path, driver="GeoJSON")
 
+    # --- Procesamiento Geoespacial de Guadalajara – ZMG (Jalisco, 8 zonas clave) ---
+    silver_zmg_path = SILVER_DIR / "rentas_guadalajara_plata_limpio.csv"
+    if not silver_zmg_path.exists():
+        from src.pipeline_e1 import process_guadalajara_silver_and_gold
+        process_guadalajara_silver_and_gold()
+
+    df_zmg = pd.read_csv(silver_zmg_path, encoding="utf-8")
+    df_zmg["cve_ageb_inegi"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["cve_ageb_ref"])
+    df_zmg["latitud_wgs84"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["lat"])
+    df_zmg["longitud_wgs84"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["lon"])
+    df_zmg["denue_unidades_buffer_500m"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["denue_unidades_500m"])
+    df_zmg["escuelas_universidades_500m"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["escuelas_universidades_denue"])
+    df_zmg["vialidad_principal_osm"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["vialidad_principal_osm"])
+    df_zmg["dist_vialidad_masiva_m"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["dist_vialidad_m"])
+    df_zmg["perfil_comercial"] = df_zmg["colonia"].map(lambda c: COLONIAS_GUADALAJARA_GEO_CATALOG[c]["perfil_comercial"])
+
+    df_zmg["indice_accesibilidad_urbana_0_100"] = np.round(
+        0.45 * np.clip(100.0 - df_zmg["dist_vialidad_masiva_m"] / 15.0, 50.0, 98.0)
+        + 0.40 * np.clip((df_zmg["denue_unidades_buffer_500m"] / 460.0) * 100.0, 45.0, 98.0)
+        + 0.15 * np.clip((df_zmg["escuelas_universidades_500m"] / 30.0) * 100.0, 45.0, 98.0),
+        2,
+    )
+    df_zmg.to_csv(silver_zmg_path, index=False, encoding="utf-8")
+
+    zmg_rows_gold: List[Dict[str, Any]] = []
+    zmg_geo_features: List[Dict[str, Any]] = []
+    for col_name, info in COLONIAS_GUADALAJARA_GEO_CATALOG.items():
+        sub_z = df_zmg[df_zmg["colonia"] == col_name]
+        ids_z_sorted = sorted(sub_z["id_propiedad"].unique())
+        group_z_hash = compute_sha256_short("|".join(ids_z_sorted))
+        poly_z = create_colonia_polygon(info["lat"], info["lon"], dlat=0.0058, dlon=0.0068)
+
+        pz_ini = float(sub_z[sub_z["periodo_mensual"] == "2023-11"]["precio_m2_winsor_mxn"].mean())
+        pz_fin = float(sub_z[sub_z["periodo_mensual"] == "2026-10"]["precio_m2_winsor_mxn"].mean())
+        plusvalia_z_pct = round(((pz_fin - pz_ini) / pz_ini) * 100.0, 2)
+
+        z_dict = {
+            "region": "Guadalajara-ZMG",
+            "region_id": "GUADALAJARA_ZMG",
+            "colonia": col_name,
+            "alcaldia_municipio": info["municipio"],
+            "subzona_id": info["subzona_id"],
+            "subzona_nombre": info["perfil_comercial"],
+            "cve_ageb_inegi": info["cve_ageb_ref"],
+            "cve_ageb_ref": info["cve_ageb_ref"],
+            "latitud_centroide": info["lat"],
+            "longitud_centroide": info["lon"],
+            "lat_centroide": info["lat"],
+            "lon_centroide": info["lon"],
+            "n_inmuebles": int(len(sub_z)),
+            "superficie_m2_promedio": round(float(sub_z["superficie_m2"].mean()), 1),
+            "precio_m2_promedio_mxn": round(float(sub_z["precio_m2_winsor_mxn"].mean()), 2),
+            "precio_m2_mediana_mxn": round(float(sub_z["precio_m2_winsor_mxn"].median()), 2),
+            "renta_mensual_promedio_mxn": round(float(sub_z["renta_efectiva_winsor_mxn"].mean()), 2),
+            "yield_bruto_promedio_pct": round(float(sub_z["yield_bruto_anual_pct"].mean()), 2),
+            "plusvalia_renta_36m_pct": plusvalia_z_pct,
+            "dias_vacancia_promedio": round(float(sub_z["dias_vacancia_observados"].mean()), 1),
+            "tasa_ocupacion_24m_promedio_pct": round(float(sub_z["tasa_ocupacion_24m_pct"].mean()), 2),
+            "denue_unidades_buffer_500m": info["denue_unidades_500m"],
+            "denue_salud_educacion_scian61_62": info["escuelas_universidades_denue"],
+            "escuelas_universidades_500m": info["escuelas_universidades_denue"],
+            "vialidad_principal_osm": info["vialidad_principal_osm"],
+            "estacion_transporte_principal": info["vialidad_principal_osm"],
+            "dist_transporte_masivo_m": info["dist_vialidad_m"],
+            "indice_accesibilidad_urbana_0_100": round(float(sub_z["indice_accesibilidad_urbana_0_100"].mean()), 2),
+            "perfil_comercial": info["perfil_comercial"],
+            "linaje_n_registros_bronce": int(len(sub_z)),
+            "linaje_id_bronce_primero": ids_z_sorted[0],
+            "linaje_id_bronce_ultimo": ids_z_sorted[-1],
+            "linaje_muestra_ids_bronce": ";".join(ids_z_sorted[:5]),
+            "linaje_archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+            "linaje_fecha_captura_bronce_min_utc": str(sub_z["fecha_captura_utc"].min()),
+            "linaje_fecha_captura_bronce_max_utc": str(sub_z["fecha_captura_utc"].max()),
+            "linaje_fecha_ingesta_geoespacial_utc": now_utc,
+            "linaje_hash_lote_bronce": f"SHA256:{group_z_hash}",
+            "linaje_timestamp_oro_utc": now_utc,
+        }
+        zmg_rows_gold.append(z_dict)
+        zmg_geo_features.append({**z_dict, "geometry": poly_z})
+
+    df_gold_zmg = pd.DataFrame(zmg_rows_gold)
+    oro_zmg_csv_path = GOLD_DIR / "oro_guadalajara_zmg.csv"
+    df_gold_zmg.to_csv(oro_zmg_csv_path, index=False, encoding="utf-8")
+
+    gdf_zmg = gpd.GeoDataFrame(zmg_geo_features, crs="EPSG:4326")
+    oro_zmg_geojson_path = GOLD_DIR / "oro_geoespacial_guadalajara.geojson"
+    gdf_zmg.to_file(oro_zmg_geojson_path, driver="GeoJSON")
+
     # Actualizar el catálogo maestro de linaje (`catalogo_linaje_oro_a_bronce.csv` y `.json`)
     lineage_csv_path = GOLD_DIR / "catalogo_linaje_oro_a_bronce.csv"
     lineage_json_path = GOLD_DIR / "catalogo_linaje_oro_a_bronce.json"
     if lineage_csv_path.exists():
         df_lin_existing = pd.read_csv(lineage_csv_path, encoding="utf-8")
-        df_lin_existing = df_lin_existing[df_lin_existing["tabla_capa_oro"] != "data/gold/inmobiliario/oro_colima_zm.csv"]
+        df_lin_existing = df_lin_existing[
+            ~df_lin_existing["tabla_capa_oro"].isin(
+                ["data/gold/inmobiliario/oro_colima_zm.csv", "data/gold/inmobiliario/oro_guadalajara_zmg.csv"]
+            )
+        ]
         new_lin_rows = []
         for idx_r, r in df_gold_colima.iterrows():
             new_lin_rows.append(
@@ -1843,12 +2105,31 @@ def build_colima_geospatial_gold_and_map(
                     "timestamp_promocion_oro_utc": r["linaje_timestamp_oro_utc"],
                 }
             )
+        for idx_z, r in df_gold_zmg.iterrows():
+            new_lin_rows.append(
+                {
+                    "id_linaje_oro": f"LIN-ORO-ZMG-{idx_z + 1:03d}",
+                    "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+                    "clave_registro_oro": f"colonia={r['colonia']} | cve_ageb_inegi={r['cve_ageb_inegi']}",
+                    "n_registros_bronce_agregados": int(r["linaje_n_registros_bronce"]),
+                    "id_bronce_inicial": r["linaje_id_bronce_primero"],
+                    "id_bronce_final": r["linaje_id_bronce_ultimo"],
+                    "muestra_ids_bronce": r["linaje_muestra_ids_bronce"],
+                    "archivos_bronce_origen": r["linaje_archivos_bronce_origen"],
+                    "fecha_captura_bronce_min_utc": r["linaje_fecha_captura_bronce_min_utc"],
+                    "fecha_captura_bronce_max_utc": r["linaje_fecha_captura_bronce_max_utc"],
+                    "fecha_ingesta_geoespacial_utc": r["linaje_fecha_ingesta_geoespacial_utc"],
+                    "hash_lote_bronce": r["linaje_hash_lote_bronce"],
+                    "timestamp_promocion_oro_utc": r["linaje_timestamp_oro_utc"],
+                }
+            )
         df_lin_all = pd.concat([df_lin_existing, pd.DataFrame(new_lin_rows)], ignore_index=True)
         df_lin_all.to_csv(lineage_csv_path, index=False, encoding="utf-8")
         if lineage_json_path.exists():
             lin_j = json.loads(lineage_json_path.read_text(encoding="utf-8"))
             lin_j["resumen_trazabilidad"]["total_registros_oro_auditados"] = int(len(df_lin_all))
             lin_j["resumen_trazabilidad"]["desglose_tablas_oro"]["oro_colima_zm"] = int(len(df_gold_colima))
+            lin_j["resumen_trazabilidad"]["desglose_tablas_oro"]["oro_guadalajara_zmg"] = int(len(df_gold_zmg))
             lin_j["registros_linaje_oro"] = df_lin_all.to_dict(orient="records")
             lineage_json_path.write_text(json.dumps(lin_j, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -1906,13 +2187,13 @@ def build_colima_geospatial_gold_and_map(
     ]
 
     gdf_unified = gpd.GeoDataFrame(
-        pd.concat([gdf_zmvm_copy[shared_cols], gdf_colima[shared_cols]], ignore_index=True),
+        pd.concat([gdf_zmvm_copy[shared_cols], gdf_colima[shared_cols], gdf_zmg[shared_cols]], ignore_index=True),
         crs="EPSG:4326",
     )
     unified_geojson_path = GOLD_DIR / "oro_geoespacial_maestro_unificado.geojson"
     gdf_unified.to_file(unified_geojson_path, driver="GeoJSON")
 
-    # Combinar nodos de transporte y equipamiento OSM de ambas regiones
+    # Combinar nodos de transporte y equipamiento OSM de las 3 regiones (ZMVM + Colima + Guadalajara)
     if gdf_estaciones_zmvm is None:
         _, gdf_estaciones_zmvm, _ = extract_geospatial_bronze_source()
 
@@ -1931,10 +2212,23 @@ def build_colima_geospatial_gold_and_map(
                 "region": "Colima-VdeA",
             }
         )
+    est_zmg_rows = []
+    for nodo in NODOS_TRANSPORTE_ZMG_OSM:
+        est_zmg_rows.append(
+            {
+                "id_estacion": nodo["id_nodo"],
+                "nombre": nodo["nombre"],
+                "sistema": nodo["tipo"],
+                "lat": nodo["lat"],
+                "lon": nodo["lon"],
+                "region": "Guadalajara-ZMG",
+            }
+        )
     df_nodos_all = pd.concat(
         [
             est_zmvm_df[["id_estacion", "nombre", "sistema", "lat", "lon", "region"]],
             pd.DataFrame(est_col_rows),
+            pd.DataFrame(est_zmg_rows),
         ],
         ignore_index=True,
     )
@@ -1952,9 +2246,12 @@ def build_colima_geospatial_gold_and_map(
     return {
         "oro_colima_csv": str(oro_colima_csv_path.relative_to(BASE_DIR)),
         "oro_colima_geojson": str(oro_colima_geojson_path.relative_to(BASE_DIR)),
+        "oro_guadalajara_csv": str(oro_zmg_csv_path.relative_to(BASE_DIR)),
+        "oro_guadalajara_geojson": str(oro_zmg_geojson_path.relative_to(BASE_DIR)),
         "oro_maestro_unificado_geojson": str(unified_geojson_path.relative_to(BASE_DIR)),
         "mapa_interactivo_maestro_html": "docs/E2/mapa_interactivo_zmvm.html",
         "total_zonas_colima": int(len(df_gold_colima)),
+        "total_zonas_guadalajara": int(len(df_gold_zmg)),
         "total_zonas_unificadas": int(len(gdf_unified)),
         "gdf_unified": gdf_unified,
         "gdf_nodos_unified": gdf_nodos_unified,

@@ -1,7 +1,7 @@
 {
   "entregable": "E3 — Optimización Medida del Pipeline (Antes vs. Después)",
-  "fecha_medicion_utc": "2026-12-04T17:21:41.509469+00:00",
-  "n_registros_evaluados_por_corrida": 2163,
+  "fecha_medicion_utc": "2026-12-04T17:36:17.662821+00:00",
+  "n_registros_evaluados_por_corrida": 3027,
   "n_corridas_repetidas": 2,
   "tecnicas_aplicadas": [
     "Reemplazo de iteración fila-a-fila (iterrows) por vectorización en C con Pandas/NumPy",
@@ -11,20 +11,20 @@
     "Downcasting de tipos numéricos (float64 -> float32, int64 -> int16) y codificación category + reducción columnar"
   ],
   "metricas_tiempo_ms": {
-    "media_antes_ms": 2425.8,
-    "media_despues_ms": 473.86,
-    "p95_antes_ms": 2484.19,
-    "p95_despues_ms": 495.8,
-    "reduccion_tiempo_pct": 80.47,
-    "speedup_factor_x": 5.12
+    "media_antes_ms": 2612.29,
+    "media_despues_ms": 306.33,
+    "p95_antes_ms": 2856.14,
+    "p95_despues_ms": 319.94,
+    "reduccion_tiempo_pct": 88.27,
+    "speedup_factor_x": 8.53
   },
   "metricas_memoria": {
-    "tracemalloc_pico_antes_mib": 9.492,
-    "tracemalloc_pico_despues_mib": 2.56,
-    "reduccion_pico_heap_pct": 73.03,
-    "dataframe_ram_antes_kib": 4110.08,
-    "dataframe_ram_despues_kib": 222.61,
-    "reduccion_dataframe_ram_pct": 94.58
+    "tracemalloc_pico_antes_mib": 13.301,
+    "tracemalloc_pico_despues_mib": 3.528,
+    "reduccion_pico_heap_pct": 73.48,
+    "dataframe_ram_antes_kib": 5784.32,
+    "dataframe_ram_despues_kib": 311.67,
+    "reduccion_dataframe_ram_pct": 94.61
   },
   "metricas_calidad_y_errores": {
     "desglose_antes": {
@@ -51,39 +51,39 @@
   "tabla_comparativa": [
     {
       "dimension": "Tiempo de Ejecución Medio (ms)",
-      "antes_pipeline_base": 2425.8,
-      "despues_pipeline_optimizado_e3": 473.86,
+      "antes_pipeline_base": 2612.29,
+      "despues_pipeline_optimizado_e3": 306.33,
       "unidad": "ms",
-      "mejora_absoluta": 1951.94,
-      "mejora_relativa_pct": 80.47,
-      "factor_mejora": "5.12x más rápido"
+      "mejora_absoluta": 2305.96,
+      "mejora_relativa_pct": 88.27,
+      "factor_mejora": "8.53x más rápido"
     },
     {
       "dimension": "Latencia P95 del Lote Completo (ms)",
-      "antes_pipeline_base": 2484.19,
-      "despues_pipeline_optimizado_e3": 495.8,
+      "antes_pipeline_base": 2856.14,
+      "despues_pipeline_optimizado_e3": 319.94,
       "unidad": "ms",
-      "mejora_absoluta": 1988.39,
-      "mejora_relativa_pct": 80.04,
-      "factor_mejora": "5.01x menor P95"
+      "mejora_absoluta": 2536.2,
+      "mejora_relativa_pct": 88.8,
+      "factor_mejora": "8.93x menor P95"
     },
     {
       "dimension": "Memoria Dinámica Pico (tracemalloc Heap)",
-      "antes_pipeline_base": 9.492,
-      "despues_pipeline_optimizado_e3": 2.56,
+      "antes_pipeline_base": 13.301,
+      "despues_pipeline_optimizado_e3": 3.528,
       "unidad": "MiB",
-      "mejora_absoluta": 6.932,
-      "mejora_relativa_pct": 73.03,
-      "factor_mejora": "-73.03% pico Heap"
+      "mejora_absoluta": 9.773,
+      "mejora_relativa_pct": 73.48,
+      "factor_mejora": "-73.48% pico Heap"
     },
     {
       "dimension": "Huella en RAM del Dataset Procesado",
-      "antes_pipeline_base": 4110.08,
-      "despues_pipeline_optimizado_e3": 222.61,
+      "antes_pipeline_base": 5784.32,
+      "despues_pipeline_optimizado_e3": 311.67,
       "unidad": "KiB",
-      "mejora_absoluta": 3887.47,
-      "mejora_relativa_pct": 94.58,
-      "factor_mejora": "-94.58% huella RAM"
+      "mejora_absoluta": 5472.64,
+      "mejora_relativa_pct": 94.61,
+      "factor_mejora": "-94.61% huella RAM"
     },
     {
       "dimension": "Errores y Defectos Infiltrados a Capa Analítica",

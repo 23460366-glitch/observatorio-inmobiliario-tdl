@@ -1,6 +1,6 @@
 {
   "resumen_trazabilidad": {
-    "total_registros_oro_auditados": 100,
+    "total_registros_oro_auditados": 108,
     "registros_oro_con_linaje_completo_pct": 100.0,
     "registros_oro_huerfanos": 0,
     "desglose_tablas_oro": {
@@ -8,10 +8,11 @@
       "oro_e2_simulacion_whatif_24m": 28,
       "oro_e3_comparacion_multivariada_yield": 12,
       "oro_geoespacial_colonias_denue_osm": 16,
-      "oro_colima_zm": 8
+      "oro_colima_zm": 8,
+      "oro_guadalajara_zmg": 8
     },
-    "catalogo_linaje_csv": "data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.csv",
-    "catalogo_linaje_json": "data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.json"
+    "catalogo_linaje_csv": "data\\gold\\inmobiliario\\catalogo_linaje_oro_a_bronce.csv",
+    "catalogo_linaje_json": "data\\gold\\inmobiliario\\catalogo_linaje_oro_a_bronce.json"
   },
   "registros_linaje_oro": [
     {
@@ -25,9 +26,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2023-11-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:0261220668a27953",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-002",
@@ -40,9 +41,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2023-12-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:67905948bb44bdb7",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-003",
@@ -55,9 +56,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-01-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-01-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:58838d656837a8d5",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-004",
@@ -70,9 +71,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-02-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-02-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:f40a75db781549de",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-005",
@@ -85,9 +86,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-03-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-03-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1cd43a9017d06857",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-006",
@@ -100,9 +101,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-04-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-04-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a2c42e43f597aa04",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-007",
@@ -115,9 +116,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-05-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-05-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:7c626496c9e56859",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-008",
@@ -130,9 +131,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-06-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-06-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a2525d9799093753",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-009",
@@ -145,9 +146,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-07-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-07-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:e18e03102f83dbd0",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-010",
@@ -160,9 +161,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-08-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:00927099ef72cc9d",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-011",
@@ -175,9 +176,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-09-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:9a85117e3eac1da8",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-012",
@@ -190,9 +191,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-10-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:b823889023bd142d",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-013",
@@ -205,9 +206,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-11-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1e1f5908d7dd64c8",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-014",
@@ -220,9 +221,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2024-12-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1e19e9e1d9ea8842",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-015",
@@ -235,9 +236,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-01-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-01-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a866340d6da33b4d",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-016",
@@ -250,9 +251,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-02-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-02-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:2086b082cd8baeb3",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-017",
@@ -265,9 +266,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-03-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-03-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:0b17e18d20e630e0",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-018",
@@ -280,9 +281,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-04-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-04-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:0f8816789e3e0ba7",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-019",
@@ -295,9 +296,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-05-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-05-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:af1462de891e936f",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-020",
@@ -310,9 +311,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-06-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-06-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:49569d6f1454180b",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-021",
@@ -325,9 +326,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-07-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-07-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:d51ddce269e274f2",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-022",
@@ -340,9 +341,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-08-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:43865cca659fccd5",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-023",
@@ -355,9 +356,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-09-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:ae971d4a964149ac",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-024",
@@ -370,9 +371,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-10-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:33aad5ee1707de63",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-025",
@@ -385,9 +386,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-11-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:c650f98a6cb2c8ff",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-026",
@@ -400,9 +401,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2025-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2025-12-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:b580edf5b84017a0",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-027",
@@ -415,9 +416,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-01-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-01-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:8751a6c3aa632f77",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-028",
@@ -430,9 +431,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-02-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-02-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:5cb086a046397149",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-029",
@@ -445,9 +446,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-03-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-03-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:8a146585ccd05a2e",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-030",
@@ -460,9 +461,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-04-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-04-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:22e6890bf5f1378b",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-031",
@@ -475,9 +476,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-05-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-05-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:cb15a39652e51d60",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-032",
@@ -490,9 +491,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-06-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-06-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:6c1c3ecc133e04e1",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-033",
@@ -505,9 +506,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-07-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-07-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:66a62d35376b3fe6",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-034",
@@ -520,9 +521,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-08-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:49c50cff11f603ca",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-035",
@@ -535,9 +536,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-09-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:d14511e9152263d2",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E1-036",
@@ -550,9 +551,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2026-10-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:ad3c667ef45a29fe",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-001",
@@ -565,9 +566,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a01d098338e3fe9e",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-002",
@@ -580,9 +581,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:0b60362838e47a68",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-003",
@@ -595,9 +596,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:3a62dc1da429e00b",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-004",
@@ -610,9 +611,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:20078c81d138b3b4",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-005",
@@ -625,9 +626,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1aaa51ff32e2a2aa",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-006",
@@ -640,9 +641,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:47bc7ab616bc16e0",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-007",
@@ -655,9 +656,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-03-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:e534dd0e1535c828",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-008",
@@ -670,9 +671,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-01-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-06-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:172a531972b13bfb",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-009",
@@ -685,9 +686,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-01-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a3f92d1b6bcd8c14",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-010",
@@ -700,9 +701,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1ca9f0a5f7495d46",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-011",
@@ -715,9 +716,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-06-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-07-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:57a0e01537628564",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-012",
@@ -730,9 +731,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-02-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:d587fb4056d9c486",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-013",
@@ -745,9 +746,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:7127ace5ec5047e5",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-014",
@@ -760,9 +761,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-08-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a24b8d5ad35fb95b",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-015",
@@ -775,9 +776,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2024-02-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:2d29e9577ab0ccb6",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-016",
@@ -790,9 +791,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-07-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:bbd752bc304bb960",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-017",
@@ -805,9 +806,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:f73656561e898d4b",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-018",
@@ -820,9 +821,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:7e1b9665e35bc68b",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-019",
@@ -835,9 +836,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a74fec71e24b10f8",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-020",
@@ -850,9 +851,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:dd0617c9bed75352",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-021",
@@ -865,9 +866,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:0a32f325ccef288d",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-022",
@@ -880,9 +881,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:c7427355a426ca56",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-023",
@@ -895,9 +896,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:93a8c4a8d6d33ed5",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-024",
@@ -910,9 +911,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:cf2dbf107f0abceb",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-025",
@@ -925,9 +926,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:29f6c9faccf9e2ad",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-026",
@@ -940,9 +941,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a59f6213455bd0ce",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-027",
@@ -955,9 +956,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:146a7726a7684283",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E2-028",
@@ -970,9 +971,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:f49efb6e426e2913",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-001",
@@ -985,9 +986,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:ba5c8cfae5e3c08a",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-002",
@@ -1000,9 +1001,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:6fef287f847f916d",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-003",
@@ -1015,9 +1016,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:6045eab02c30bec4",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-004",
@@ -1030,9 +1031,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:9be5f6fe45ccfb02",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-005",
@@ -1045,9 +1046,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:a393b443201deef3",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-006",
@@ -1060,9 +1061,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:59b54f3ef31dfff3",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-007",
@@ -1075,9 +1076,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:9687eabc4f0c2cf2",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-008",
@@ -1090,9 +1091,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:89daa39631f06d57",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-009",
@@ -1105,9 +1106,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:d49336be0b020e56",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-010",
@@ -1120,9 +1121,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1f6a3e5866c7c103",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-011",
@@ -1135,9 +1136,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:37bfc60709c73e81",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_E3-012",
@@ -1150,9 +1151,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:e3604866e1e18d66",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-001",
@@ -1165,9 +1166,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:414243a245c4c553",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-002",
@@ -1180,9 +1181,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:1ea501a3692ae617",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-003",
@@ -1195,9 +1196,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:065e4327609548a2",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-004",
@@ -1210,9 +1211,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:932a5a34051a321d",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-005",
@@ -1225,9 +1226,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:eb36bdd9ca832b65",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-006",
@@ -1240,9 +1241,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:cd548457a42a2939",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-007",
@@ -1255,9 +1256,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:0e5d1f93f0a81ad2",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-008",
@@ -1270,9 +1271,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:84a0e1f47559ad0a",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-009",
@@ -1285,9 +1286,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:59e0c972972ad69f",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-010",
@@ -1300,9 +1301,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:c551a7a350acf3cb",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-011",
@@ -1315,9 +1316,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:eb0a758c9b6412bb",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-012",
@@ -1330,9 +1331,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:d1607d58b9fecb86",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-013",
@@ -1345,9 +1346,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-12-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:c1ab5d48e69e95d0",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-014",
@@ -1360,9 +1361,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:3b506d1307762362",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-015",
@@ -1375,9 +1376,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-09-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:81adf4d69301f46c",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-ORO_GE-016",
@@ -1390,9 +1391,9 @@
       "archivos_bronce_origen": "rentas_zmvm_historico_36m.json+macro_banxico_inegi_36m.json+geoespacial_denue_osm_zmvm.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:27.668723+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:20.790368+00:00",
       "hash_lote_bronce": "SHA256:d69816e8841145f4",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:28.721915+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:22.241215+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-001",
@@ -1405,9 +1406,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:3e4386d3700d9441",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-002",
@@ -1420,9 +1421,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:464525e51ba61548",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-003",
@@ -1435,9 +1436,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:cb478242604d3ea4",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-004",
@@ -1450,9 +1451,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:5c982d7e2b8b2045",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-005",
@@ -1465,9 +1466,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:24d9b231ae17992a",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-006",
@@ -1480,9 +1481,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:0fb7f906a4d8a833",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-007",
@@ -1495,9 +1496,9 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:e4bd92bee9d731a4",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     },
     {
       "id_linaje_oro": "LIN-ORO-COLIMA-008",
@@ -1510,9 +1511,129 @@
       "archivos_bronce_origen": "rentas_colima_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_colima.geojson",
       "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
       "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
-      "fecha_ingesta_geoespacial_utc": "2026-12-02T00:39:31.445786+00:00",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
       "hash_lote_bronce": "SHA256:b28012aa353730c8",
-      "timestamp_promocion_oro_utc": "2026-12-02T00:39:31.445786+00:00"
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-001",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Puerta de Hierro / Andares | cve_ageb_inegi=141200001184A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-0468109B",
+      "id_bronce_final": "PROP-ZMG-FF170FE1",
+      "muestra_ids_bronce": "PROP-ZMG-0468109B;PROP-ZMG-060483E5;PROP-ZMG-0ABB3496;PROP-ZMG-0C003483;PROP-ZMG-0C8A549D",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:e7bb856800b8bc83",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-002",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Providencia | cve_ageb_inegi=140390001092A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-063A3C86",
+      "id_bronce_final": "PROP-ZMG-F95A1A16",
+      "muestra_ids_bronce": "PROP-ZMG-063A3C86;PROP-ZMG-08DD9C8D;PROP-ZMG-125DBAEC;PROP-ZMG-14F717EE;PROP-ZMG-1876D95D",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:441441e46fb423ba",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-003",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Colonia Americana | cve_ageb_inegi=140390001145A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-00A2FC31",
+      "id_bronce_final": "PROP-ZMG-FCB64A7A",
+      "muestra_ids_bronce": "PROP-ZMG-00A2FC31;PROP-ZMG-018CC703;PROP-ZMG-01B2DB61;PROP-ZMG-037D5EAE;PROP-ZMG-054B0E1D",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:e7e132d6821f2a6a",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-004",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Chapalita | cve_ageb_inegi=140390001218A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-01A79A3E",
+      "id_bronce_final": "PROP-ZMG-FB4B97B6",
+      "muestra_ids_bronce": "PROP-ZMG-01A79A3E;PROP-ZMG-01BF671D;PROP-ZMG-0715BA4C;PROP-ZMG-09AC49A0;PROP-ZMG-0AF17CF1",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:f2e760017f454384",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-005",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Valle Real | cve_ageb_inegi=141200001263A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-00690C04",
+      "id_bronce_final": "PROP-ZMG-FD2DE66F",
+      "muestra_ids_bronce": "PROP-ZMG-00690C04;PROP-ZMG-00BB4589;PROP-ZMG-04603E66;PROP-ZMG-05CFAFF2;PROP-ZMG-06414543",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:b8748ec01a63d3bc",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-006",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Ciudad del Sol | cve_ageb_inegi=141200001119A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-00D50A0F",
+      "id_bronce_final": "PROP-ZMG-FE8478C2",
+      "muestra_ids_bronce": "PROP-ZMG-00D50A0F;PROP-ZMG-013B72FB;PROP-ZMG-03A5E6D8;PROP-ZMG-059338BD;PROP-ZMG-064CED60",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:a839177af9ef70fb",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-007",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Zapopan Centro | cve_ageb_inegi=141200001001A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-00B9AD8C",
+      "id_bronce_final": "PROP-ZMG-FAD55307",
+      "muestra_ids_bronce": "PROP-ZMG-00B9AD8C;PROP-ZMG-01E35E62;PROP-ZMG-0655572C;PROP-ZMG-07BB81F8;PROP-ZMG-082F4D80",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:c4a09a15da2f128d",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
+    },
+    {
+      "id_linaje_oro": "LIN-ORO-ZMG-008",
+      "tabla_capa_oro": "data/gold/inmobiliario/oro_guadalajara_zmg.csv",
+      "clave_registro_oro": "colonia=Tlaquepaque Centro | cve_ageb_inegi=140980001014A",
+      "n_registros_bronce_agregados": 108,
+      "id_bronce_inicial": "PROP-ZMG-036A94FA",
+      "id_bronce_final": "PROP-ZMG-FE7A76B4",
+      "muestra_ids_bronce": "PROP-ZMG-036A94FA;PROP-ZMG-06AB698F;PROP-ZMG-0B3DB8DD;PROP-ZMG-0C2AB234;PROP-ZMG-0DE81351",
+      "archivos_bronce_origen": "rentas_guadalajara_historico_36m.json+macro_banxico_inegi_36m.json+oro_geoespacial_guadalajara.geojson",
+      "fecha_captura_bronce_min_utc": "2023-11-15T06:00:00Z",
+      "fecha_captura_bronce_max_utc": "2026-10-15T06:00:00Z",
+      "fecha_ingesta_geoespacial_utc": "2026-12-04T17:36:30.401438+00:00",
+      "hash_lote_bronce": "SHA256:ede361212113f160",
+      "timestamp_promocion_oro_utc": "2026-12-04T17:36:30.401438+00:00"
     }
   ]
 }

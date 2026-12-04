@@ -204,6 +204,8 @@ def test_colima_villa_de_alvarez_expansion_and_lineage():
     """
     oro_colima_csv = BASE_DIR / "data/gold/inmobiliario/oro_colima_zm.csv"
     oro_colima_geojson = BASE_DIR / "data/gold/inmobiliario/oro_geoespacial_colima.geojson"
+    oro_zmg_csv = BASE_DIR / "data/gold/inmobiliario/oro_guadalajara_zmg.csv"
+    oro_zmg_geojson = BASE_DIR / "data/gold/inmobiliario/oro_geoespacial_guadalajara.geojson"
     oro_unified_geojson = BASE_DIR / "data/gold/inmobiliario/oro_geoespacial_maestro_unificado.geojson"
     mapa_maestro_html = BASE_DIR / "docs/E2/mapa_interactivo_zmvm.html"
     mapa_colima_dup_html = BASE_DIR / "docs/E2/mapa_interactivo_colima.html"
@@ -211,26 +213,36 @@ def test_colima_villa_de_alvarez_expansion_and_lineage():
 
     assert oro_colima_csv.exists()
     assert oro_colima_geojson.exists()
+    assert oro_zmg_csv.exists()
+    assert oro_zmg_geojson.exists()
     assert oro_unified_geojson.exists()
     assert mapa_maestro_html.exists()
     assert not mapa_colima_dup_html.exists(), "El archivo duplicado mapa_interactivo_colima.html no debe existir"
     assert reporte_cliente_md.exists()
 
-    # Verificar que el GeoJSON maestro unificado contiene las 24 zonas (16 ZMVM + 8 Colima-VdeA) con columna region
+    # Verificar que el GeoJSON maestro unificado contiene las 32 zonas (16 ZMVM + 8 Colima-VdeA + 8 Guadalajara-ZMG)
     unified_data = json.loads(oro_unified_geojson.read_text(encoding="utf-8"))
-    assert len(unified_data["features"]) == 24
+    assert len(unified_data["features"]) == 32
     regions_set = {f["properties"]["region"] for f in unified_data["features"]}
-    assert regions_set == {"ZMVM", "Colima-VdeA"}
+    assert regions_set == {"ZMVM", "Colima-VdeA", "Guadalajara-ZMG"}
 
-    # Verificar que el mapa maestro HTML contiene los 3 botones flyTo/fitBounds, etiquetas permanent=True y renta 70 m²
+    # Verificar que el mapa maestro HTML contiene los 4 botones flyTo/fitBounds, controles colapsables y zoom >= 12
     master_html_text = mapa_maestro_html.read_text(encoding="utf-8")
     assert "flyTo([19.415, -99.165], 12" in master_html_text
+    assert "flyTo([20.676, -103.347], 12" in master_html_text
     assert "flyTo([19.245, -103.725], 13" in master_html_text
-    assert "fitBounds([[19.20, -103.80], [19.55, -99.10]]" in master_html_text
+    assert "fitBounds([[19.20, -103.80], [20.78, -99.10]]" in master_html_text
+    assert "toggleTdlDropdown" in master_html_text
+    assert "Ir a ciudad" in master_html_text
+    assert "Leyenda" in master_html_text
+    assert "z < 12" in master_html_text
+    assert "collapsed: true" in master_html_text
     assert "tdl-zone-tooltip" in master_html_text
     assert "syncZoneTooltipsWithZoom" in master_html_text
     assert "Renta Mensual Estimada (dept. 70 m²):" in master_html_text
     assert "Esmeralda Norte" in master_html_text
+    assert "Puerta de Hierro / Andares" in master_html_text
+    assert "Providencia" in master_html_text
     assert "Polanco" in master_html_text
 
     df_col_gold = pd.read_csv(oro_colima_csv, encoding="utf-8")
@@ -247,26 +259,46 @@ def test_colima_villa_de_alvarez_expansion_and_lineage():
     }
     assert set(df_col_gold["colonia"].tolist()) == expected_colonias
 
+    df_zmg_gold = pd.read_csv(oro_zmg_csv, encoding="utf-8")
+    assert len(df_zmg_gold) == 8
+    expected_zmg_colonias = {
+        "Providencia",
+        "Puerta de Hierro / Andares",
+        "Colonia Americana",
+        "Chapalita",
+        "Zapopan Centro",
+        "Valle Real",
+        "Ciudad del Sol",
+        "Tlaquepaque Centro",
+    }
+    assert set(df_zmg_gold["colonia"].tolist()) == expected_zmg_colonias
+
     # Completitud ISO/IEC 25012 >= 95% (100% real)
     completeness_colima = (1.0 - float(df_col_gold.isna().sum().sum()) / float(df_col_gold.size)) * 100.0
+    completeness_zmg = (1.0 - float(df_zmg_gold.isna().sum().sum()) / float(df_zmg_gold.size)) * 100.0
     assert completeness_colima >= 95.0
+    assert completeness_zmg >= 95.0
 
     # Verificar trazabilidad en catalogo_linaje_oro_a_bronce.csv
     df_lineage = pd.read_csv(BASE_DIR / "data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.csv", encoding="utf-8")
     colima_lineage = df_lineage[df_lineage["tabla_capa_oro"] == "data/gold/inmobiliario/oro_colima_zm.csv"]
+    zmg_lineage = df_lineage[df_lineage["tabla_capa_oro"] == "data/gold/inmobiliario/oro_guadalajara_zmg.csv"]
     assert len(colima_lineage) == 8
+    assert len(zmg_lineage) == 8
     assert colima_lineage["hash_lote_bronce"].str.startswith("SHA256:").all()
+    assert zmg_lineage["hash_lote_bronce"].str.startswith("SHA256:").all()
 
     # Verificar que los datos de la ZMVM siguen intactos
     df_zmvm_gold = pd.read_csv(BASE_DIR / "data/gold/inmobiliario/oro_geoespacial_colonias_denue_osm.csv", encoding="utf-8")
     assert len(df_zmvm_gold) == 16
 
-    # Verificar motor de pronóstico y PCA/MANOVA en modo Colima
-    ts_col = run_time_series_forecasting_e1(horizon_months=12, region="COLIMA")
-    assert len(ts_col["pronostico_12_meses_df"]) == 12
-    mv_col = run_multivariate_pca_manova_e3(region="COLIMA")
-    assert len(mv_col["pca"]["scores_colonias_df"]) == 8
-    assert mv_col["pca"]["varianza_acumulada_2pc_pct"] > 70.0
+    # Verificar motor de pronóstico y PCA/MANOVA en modo Colima y Guadalajara
+    for reg_key in ("COLIMA", "GUADALAJARA"):
+        ts_reg = run_time_series_forecasting_e1(horizon_months=12, region=reg_key)
+        assert len(ts_reg["pronostico_12_meses_df"]) == 12
+        mv_reg = run_multivariate_pca_manova_e3(region=reg_key)
+        assert len(mv_reg["pca"]["scores_colonias_df"]) == 8
+        assert mv_reg["pca"]["varianza_acumulada_2pc_pct"] > 70.0
 
 
 def test_e3_optimization_benchmark_and_svg_map():
@@ -308,6 +340,9 @@ def test_e3_optimization_benchmark_and_svg_map():
     assert "🔬 Mostrar comparativa de los 4 modelos estadísticos (SES, Holt, Holt-Winters y SARIMA)" in app_code
     assert "¿Qué significa esto para tu inversión?" in app_code
     assert "📊 Ver validación estadística de modelos (Evidencia E1 para Auditoría)" in app_code
+    assert "Guadalajara – ZMG (Jalisco)" in app_code
+    assert "🛰️ Mapa Satelital Interactivo (2D)" in app_code
+    assert "🏙️ Vista Volumétrica (3D)" in app_code
     assert "color: #0F172A" not in app_code, "No deben quedar títulos en azul marino oscuro (#0F172A) sobre fondo oscuro"
 
 

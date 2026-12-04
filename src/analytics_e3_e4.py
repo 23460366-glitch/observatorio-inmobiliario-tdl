@@ -86,10 +86,19 @@ def run_time_series_forecasting_e1(horizon_months: int = 12, region: str = "ZMVM
         Simple (SES), Holt, Holt-Winters y ARIMA(1,1,1), reportando MAE, RMSE, MAPE y Ljung-Box p-value.
       - Pronóstico final a `horizon_months` (12 meses = 4 trimestres) con intervalos al 95%.
     """
-    if region.upper().startswith("COLIMA") and (SILVER_DIR / "rentas_colima_plata_limpio.csv").exists():
-        df_col_s = pd.read_csv(SILVER_DIR / "rentas_colima_plata_limpio.csv", encoding="utf-8")
+    reg_up = region.upper()
+    if reg_up.startswith("COLIMA") and (SILVER_DIR / "rentas_colima_plata_limpio.csv").exists():
+        df_reg_s = pd.read_csv(SILVER_DIR / "rentas_colima_plata_limpio.csv", encoding="utf-8")
+    elif (reg_up.startswith("GUADALAJARA") or reg_up.startswith("ZMG")) and (
+        SILVER_DIR / "rentas_guadalajara_plata_limpio.csv"
+    ).exists():
+        df_reg_s = pd.read_csv(SILVER_DIR / "rentas_guadalajara_plata_limpio.csv", encoding="utf-8")
+    else:
+        df_reg_s = None
+
+    if df_reg_s is not None:
         df_e1 = (
-            df_col_s.groupby(["periodo_mensual", "trimestre", "anio"], as_index=False)
+            df_reg_s.groupby(["periodo_mensual", "trimestre", "anio"], as_index=False)
             .agg(
                 n_propiedades_validadas=("id_propiedad", "count"),
                 precio_m2_media_mxn=("precio_m2_winsor_mxn", "mean"),
@@ -477,10 +486,20 @@ def run_multivariate_pca_manova_e3(region: str = "ZMVM") -> Dict[str, Any]:
          respuesta [precio_m2_winsor_mxn, yield_bruto_anual_pct, dias_vacancia_observados,
          indice_accesibilidad_urbana_0_100] según Sub-zona y Tipología.
     """
-    is_colima = region.upper().startswith("COLIMA") and (GOLD_DIR / "oro_colima_zm.csv").exists()
-    if is_colima:
-        df_geo = pd.read_csv(GOLD_DIR / "oro_colima_zm.csv", encoding="utf-8")
-        df_silver = pd.read_csv(SILVER_DIR / "rentas_colima_plata_limpio.csv", encoding="utf-8")
+    reg_up = region.upper()
+    is_colima = reg_up.startswith("COLIMA") and (GOLD_DIR / "oro_colima_zm.csv").exists()
+    is_zmg = (reg_up.startswith("GUADALAJARA") or reg_up.startswith("ZMG")) and (
+        GOLD_DIR / "oro_guadalajara_zmg.csv"
+    ).exists()
+    if is_colima or is_zmg:
+        df_geo = pd.read_csv(
+            GOLD_DIR / ("oro_colima_zm.csv" if is_colima else "oro_guadalajara_zmg.csv"),
+            encoding="utf-8",
+        )
+        df_silver = pd.read_csv(
+            SILVER_DIR / ("rentas_colima_plata_limpio.csv" if is_colima else "rentas_guadalajara_plata_limpio.csv"),
+            encoding="utf-8",
+        )
         df_e3 = (
             df_silver.groupby(["subzona_id", "subzona_nombre", "tipo_inmueble"], as_index=False)
             .agg(
@@ -570,6 +589,10 @@ def run_multivariate_pca_manova_e3(region: str = "ZMVM") -> Dict[str, Any]:
         "COL_SZ2_CENTRAL_COMERCIAL": "Clúster 2 Colima: Corredor Comercial & Servicios (Constitución/Centro)",
         "COL_SZ3_UNIVERSITARIO_ESTUDIANTIL": "Clúster 3 Colima: Hub Estudiantil UdeC (Máximo Yield Anual)",
         "COL_SZ4_VILLA_ALVAREZ_EXPANSION": "Clúster 4 Villa de Álvarez: Expansión Residencial Norponiente",
+        "ZMG_SZ1_PONIENTE_PRIME": "Clúster 1 ZMG: Prime Financiero (Andares / Providencia)",
+        "ZMG_SZ2_CORREDOR_COSMOPOLITA": "Clúster 2 ZMG: Cosmopolita & Cultural (Americana / Chapalita)",
+        "ZMG_SZ3_NORPONIENTE_CONSOLIDADO": "Clúster 3 ZMG: Consolidado Zapopan (Valle Real / Ciudad del Sol)",
+        "ZMG_SZ4_METROPOLITANA_ALTO_YIELD": "Clúster 4 ZMG: Conectado Mi Tren L3 (Zapopan & Tlaquepaque Centro)",
     }
 
     pca_scores_df = pd.DataFrame(

@@ -1,6 +1,6 @@
 dimension,antes_pipeline_base,despues_pipeline_optimizado_e3,unidad,mejora_absoluta,mejora_relativa_pct,factor_mejora
-Tiempo de Ejecución Medio (ms),2425.8,473.86,ms,1951.94,80.47,5.12x más rápido
-Latencia P95 del Lote Completo (ms),2484.19,495.8,ms,1988.39,80.04,5.01x menor P95
-Memoria Dinámica Pico (tracemalloc Heap),9.492,2.56,MiB,6.932,73.03,-73.03% pico Heap
-Huella en RAM del Dataset Procesado,4110.08,222.61,KiB,3887.47,94.58,-94.58% huella RAM
+Tiempo de Ejecución Medio (ms),2612.29,306.33,ms,2305.96,88.27,8.53x más rápido
+Latencia P95 del Lote Completo (ms),2856.14,319.94,ms,2536.2,88.8,8.93x menor P95
+Memoria Dinámica Pico (tracemalloc Heap),13.301,3.528,MiB,9.773,73.48,-73.48% pico Heap
+Huella en RAM del Dataset Procesado,5784.32,311.67,KiB,5472.64,94.61,-94.61% huella RAM
 Errores y Defectos Infiltrados a Capa Analítica,207.0,0.0,defectos,207.0,100.0,100% interceptados / imputados

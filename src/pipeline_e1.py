@@ -843,6 +843,95 @@ def process_colima_silver_and_gold() -> Dict[str, Any]:
     }
 
 
+def process_guadalajara_silver_and_gold() -> Dict[str, Any]:
+    """
+    Ejecuta la integración macroeconómica, validación con Pandera (Puerta de Calidad),
+    Winsorización y escalado para la serie de 36 meses de Guadalajara – ZMG (Jalisco),
+    generando `data/silver/inmobiliario/rentas_guadalajara_plata_limpio.csv` sin alterar
+    los archivos de ZMVM ni de Colima – Villa de Álvarez.
+    """
+    zmg_bronze_path = BRONZE_DIR / "rentas_guadalajara_historico_36m.json"
+    macro_path = BRONZE_DIR / "macro_banxico_inegi_36m.json"
+    if not zmg_bronze_path.exists():
+        from src.extract_bronze import main as run_bronze_extract
+        run_bronze_extract()
+    if not zmg_bronze_path.exists():
+        return {"status": "skip_no_guadalajara_bronze"}
+
+    zmg_raw = json.loads(zmg_bronze_path.read_text(encoding="utf-8"))
+    macro_raw = json.loads(macro_path.read_text(encoding="utf-8"))
+
+    df_zmg = pd.DataFrame(zmg_raw["ofertas_crudas_bronce"])
+    df_macro = pd.DataFrame(macro_raw["series_mensuales"])
+
+    macro_cols = [
+        "periodo_mensual",
+        "indice_periodo",
+        "inpc_general",
+        "inpc_vivienda_zmvm",
+        "inflacion_anual_general_pct",
+        "inflacion_anual_vivienda_pct",
+        "tiie_28d_pct",
+        "tipo_cambio_fix_mxn_usd",
+    ]
+    df_zmg = df_zmg.merge(df_macro[macro_cols], on="periodo_mensual", how="left", validate="many_to_one")
+
+    zmg_schema = DataFrameSchema(
+        columns={
+            "id_propiedad": Column(str, Check.str_startswith("PROP-ZMG-"), nullable=False),
+            "periodo_mensual": Column(str, Check.str_matches(r"^\d{4}-(0[1-9]|1[0-2])$"), nullable=False),
+            "alcaldia_municipio": Column(
+                str, Check.isin(["Guadalajara", "Zapopan", "San Pedro Tlaquepaque"]), nullable=False
+            ),
+            "colonia": Column(
+                str,
+                Check.isin([
+                    "Providencia",
+                    "Puerta de Hierro / Andares",
+                    "Colonia Americana",
+                    "Chapalita",
+                    "Zapopan Centro",
+                    "Valle Real",
+                    "Ciudad del Sol",
+                    "Tlaquepaque Centro",
+                ]),
+                nullable=False,
+            ),
+            "tipo_inmueble": Column(str, Check.isin(["depto_1rec", "depto_2rec", "casa"]), nullable=False),
+            "superficie_m2": Column(float, Check.in_range(20.0, 1200.0), nullable=False, coerce=True),
+            "renta_lista_mensual_mxn": Column(float, Check.in_range(1500.0, 500000.0), nullable=False, coerce=True),
+        },
+        strict=False,
+    )
+    zmg_schema.validate(df_zmg, lazy=True)
+
+    p01 = df_zmg.groupby("subzona_id")["precio_m2_mxn"].transform(lambda s: s.quantile(0.01))
+    p99 = df_zmg.groupby("subzona_id")["precio_m2_mxn"].transform(lambda s: s.quantile(0.99))
+    df_zmg["precio_m2_winsor_mxn"] = df_zmg["precio_m2_mxn"].clip(lower=p01, upper=p99).round(2)
+    df_zmg["renta_efectiva_winsor_mxn"] = (
+        df_zmg["precio_m2_winsor_mxn"]
+        * df_zmg["superficie_m2"]
+        * (1.0 - df_zmg["descuento_contrato_pct"] / 100.0)
+    ).round(2)
+
+    years = df_zmg["periodo_mensual"].str.slice(0, 4).astype(int)
+    months = df_zmg["periodo_mensual"].str.slice(5, 7).astype(int)
+    quarters = ((months - 1) // 3) + 1
+    df_zmg["anio"] = years
+    df_zmg["trimestre"] = [f"{y}-Q{q}" for y, q in zip(years, quarters)]
+    df_zmg["estado_capa"] = "PLATA_VALIDADO_GUADALAJARA"
+
+    silver_zmg_path = SILVER_DIR / "rentas_guadalajara_plata_limpio.csv"
+    df_zmg.to_csv(silver_zmg_path, index=False, encoding="utf-8")
+
+    return {
+        "total_registros_guadalajara_plata": int(len(df_zmg)),
+        "colonias_validadas": int(df_zmg["colonia"].nunique()),
+        "periodos_mensuales": int(df_zmg["periodo_mensual"].nunique()),
+        "archivo_plata_guadalajara": str(silver_zmg_path.relative_to(BASE_DIR)),
+    }
+
+
 # ==============================================================================
 # 7. EJECUCIÓN PRINCIPAL Y PERSISTENCIA DE ARTEFACTOS PLATA / CUARENTENA / ORO
 # ==============================================================================
@@ -901,12 +990,13 @@ def run_full_e1_pipeline() -> Dict[str, Any]:
         out_path = GOLD_DIR / f"{name}.csv"
         gold_datasets[name].to_csv(out_path, index=False, encoding="utf-8")
 
-    # Procesar Capa Plata de Colima – Villa de Álvarez (sin alterar ZMVM)
+    # Procesar Capa Plata de Colima – Villa de Álvarez y Guadalajara – ZMG (sin alterar ZMVM)
     colima_e1_report = process_colima_silver_and_gold()
+    guadalajara_e1_report = process_guadalajara_silver_and_gold()
 
     # Reporte maestro de auditoría del pipeline E1
     full_summary = {
-        "pipeline": "Observatorio Inmobiliario ZMVM & Colima — Pipeline E1 (Bronce -> Plata -> Oro)",
+        "pipeline": "Observatorio Inmobiliario ZMVM, Colima & Guadalajara — Pipeline E1 (Bronce -> Plata -> Oro)",
         "executed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "integracion_y_conflictos": integration_report,
         "puerta_calidad_pandera_y_cuarentena": gate_report,
@@ -915,6 +1005,7 @@ def run_full_e1_pipeline() -> Dict[str, Any]:
         "normalizacion_discretizacion_jerarquias": transform_report,
         "reduccion_datos_y_capa_oro": reduction_report,
         "expansion_regional_colima": colima_e1_report,
+        "expansion_regional_guadalajara": guadalajara_e1_report,
     }
 
     report_json_path = GOLD_DIR / "reporte_auditoria_pipeline_e1.json"
