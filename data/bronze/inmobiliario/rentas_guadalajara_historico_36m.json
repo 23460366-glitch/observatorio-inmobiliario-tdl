@@ -11,7 +11,7 @@
     "robots_audit": {
       "robots_url": "https://overpass-api.de/robots.txt",
       "target_path": "/api/interpreter",
-      "checked_at_utc": "2026-12-04T17:36:18.850808+00:00",
+      "checked_at_utc": "2026-12-04T17:37:39.994768+00:00",
       "allowed": false,
       "crawl_delay_seconds": 2.0,
       "notes": "Verificación ética exitosa"
@@ -19,7 +19,7 @@
     "total_periodos_mensuales": 36,
     "rango_temporal": "2023-11 a 2026-10",
     "total_registros_crudos": 864,
-    "generated_at_utc": "2026-12-04T17:36:18.080650+00:00",
+    "generated_at_utc": "2026-12-04T17:37:39.468728+00:00",
     "periodos_count": 36,
     "periodo_inicial": "2023-11",
     "periodo_final": "2026-10"
@@ -139,7 +139,7 @@
       "periodo_mensual": "2024-09",
       "indice_periodo": 11,
       "total_ofertas_capturadas": 24,
-      "precio_m2_promedio_mxn": 272.39,
+      "precio_m2_promedio_mxn": 272.4,
       "precio_m2_mediana_mxn": 267.17,
       "yield_bruto_promedio_pct": 6.9,
       "dias_vacancia_promedio": 15.5,
@@ -284,7 +284,7 @@
       "total_ofertas_capturadas": 24,
       "precio_m2_promedio_mxn": 279.82,
       "precio_m2_mediana_mxn": 272.2,
-      "yield_bruto_promedio_pct": 7.08,
+      "yield_bruto_promedio_pct": 7.09,
       "dias_vacancia_promedio": 16.5,
       "inpc_vivienda_zmvm": 133.905,
       "tiie_28d_pct": 10.0228
