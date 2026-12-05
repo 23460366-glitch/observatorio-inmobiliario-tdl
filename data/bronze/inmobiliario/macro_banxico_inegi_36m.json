@@ -12,13 +12,13 @@
     "robots_audit": {
       "robots_url": "https://www.banxico.org.mx/robots.txt",
       "target_path": "/SieAPIRest/service/v1/",
-      "checked_at_utc": "2026-12-04T17:53:23.295261+00:00",
+      "checked_at_utc": "2026-12-05T14:48:35.058564+00:00",
       "allowed": true,
       "crawl_delay_seconds": 2.0,
       "notes": "Verificación ética exitosa"
     },
     "api_fallback_reason": "Variable BANXICO_TOKEN no definida en el entorno; se utiliza la serie histórica mensual de referencia BANXICO/INEGI (36 periodos consecutivos).",
-    "generated_at_utc": "2026-12-04T17:53:24.370024+00:00",
+    "generated_at_utc": "2026-12-05T14:48:36.037391+00:00",
     "periodos_count": 36,
     "periodo_inicial": "2023-11",
     "periodo_final": "2026-10"
