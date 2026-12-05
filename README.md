@@ -1,53 +1,82 @@
-# 🏢 Observatorio del Mercado Inmobiliario y Renta Habitacional (ZMVM) — Trusted Data Lab
+# Observatorio del Mercado Inmobiliario y Renta Habitacional en México — Trusted Data Lab
 
-[![Sello TDL Certificado](https://img.shields.io/badge/Sello_TDL-Certificado_100%25-10B981?style=for-the-badge)](docs/calidad-sello-E3.md)
-[![Cobertura Pytest](https://img.shields.io/badge/Coverage_Pytest-89.54%25-0284C7?style=for-the-badge)](tests/test_pipeline.py)
-[![Costo Operativo](https://img.shields.io/badge/Costo_Operativo-$0_USD_(0_API_Keys)-7C3AED?style=for-the-badge)](tablero/app.py)
+[![Sello TDL](https://img.shields.io/badge/Sello_TDL-6%2F6_Certificado-10B981?style=for-the-badge)](docs/calidad-sello-E3.md)
+[![Coverage](https://img.shields.io/badge/Coverage_Pytest-93.54%25-0284C7?style=for-the-badge)](tests/test_pipeline.py)
+[![Regiones](https://img.shields.io/badge/3_Regiones-ZMVM_%E2%80%A2_GDL_%E2%80%A2_Colima-7C3AED?style=for-the-badge)](docs/E2/mapa_interactivo_zmvm.html)
+[![Costo](https://img.shields.io/badge/Costo_Operativo-%240_USD_(0_API_Keys)-0F172A?style=for-the-badge)](docs/plan-sqa.md)
+[![Release](https://img.shields.io/badge/Release-tag_e4-F59E0B?style=for-the-badge)](docs/E4/ENTREGA.md)
 
-Repositorio oficial del **Proyecto Integrador ("Trusted Data Lab" — Entregas E0, E1, E2, E3 y Demo Day E4)** enfocado en el análisis econométrico, simulación *what-if*, diseño experimental factorial $2^k$, análisis multivariado (PCA y MANOVA), aseguramiento de calidad normativo (IEEE 730, ISO/IEC 25010, ISO/IEC 25012, MoProSoft, CMMI, PSP) e integración geoespacial satelital del mercado de alquiler residencial en la Zona Metropolitana del Valle de México (ZMVM).
+## Tablero interactivo
 
-## 👥 Integrantes del Equipo
-- **Juan Antonio Ortiz Hinojosa**
-- **Diego Alberto Virgen Cuéllar**
+**https://observatorio-inmobiliario-tdl.streamlit.app** — entrypoint [`tablero/app.py`](tablero/app.py) (local: `streamlit run tablero/app.py` → http://localhost:8501)
+
+Proyecto integrador del TecNM (Entregas E0–E4) que une **Ingeniería de Datos**, **Análisis Estadístico** y **Calidad en los Sistemas de Información** sobre el mercado de renta residencial en tres zonas metropolitanas: **ZMVM (CDMX/Edomex)**, **Guadalajara – ZMG** y **Colima – Villa de Álvarez** (32 zonas, 36 meses, 3,019 inmuebles validados).
+
+**Equipo:** Juan Antonio Ortiz Hinojosa • Diego Alberto Virgen Cuéllar
 
 ---
 
-## 🖥️ Ejecución del Observatorio Web Completo en Streamlit (`tablero/app.py`)
+## Entregables finales (tag `e4`)
+
+| Documento | Descripción |
+| :--- | :--- |
+| [`docs/reporte-final.pdf`](docs/reporte-final.pdf) | Reporte técnico ejecutivo (arquitectura, evidencia E1–E3, calidad, negocio, relatoría). |
+| [`docs/E4/reporte_inteligencia_cliente.pdf`](docs/E4/reporte_inteligencia_cliente.pdf) | Resumen de 2 páginas para inversionistas e inmobiliarias ([versión Markdown](docs/E4/reporte_inteligencia_cliente.md)). |
+| [`docs/relatoria-final.md`](docs/relatoria-final.md) | Historia E0–E4, PSP, reflexiones individuales y declaración de uso de IA. |
+| [`docs/E4/ENTREGA.md`](docs/E4/ENTREGA.md) | Ficha de entrega E4 con matriz de evidencia por materia. |
+
+---
+
+## Reproducción completa
+
+Requisitos: Python 3.11+ y Git. No se necesita ninguna API key (el token opcional `BANXICO_TOKEN` tiene fallback certificado).
 
 ```bash
-# 1. Instalar dependencias
+# 1. Clonar e instalar
+git clone https://github.com/23460366-glitch/observatorio-inmobiliario-tdl.git
+cd observatorio-inmobiliario-tdl
+python -m venv .venv
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 2. Lanzar la aplicación web con las 4 pestañas ejecutivas del Demo Day
+# 2. Pipeline Medallion completo
+python -m src.extract_bronze              # Bronce: 36 meses BANXICO/INEGI + 3,027 ofertas (3 regiones)
+python -m src.pipeline_e1                 # Plata: Pandera + cuarentena + MCAR/MAR/MNAR + cubos Oro
+python -m src.pipeline_e2                 # Oro geoespacial: EPSG:32614, DENUE/OSM, linaje SHA-256, mapa HTML
+python -m src.benchmark_optimizacion_e3   # Benchmark E3 antes vs. después (tiempo, memoria, errores)
+python -m src.build_reporte_final_e4      # Genera docs/reporte-final.pdf y docs/E4/reporte_inteligencia_cliente.pdf
+
+# 3. Calidad
+python -m ruff check src tests tablero
+python -m pytest --cov=src --cov-fail-under=60 --cov-report=term-missing
+
+# 4. Tablero
 streamlit run tablero/app.py
 ```
 
 ---
 
-## 🔗 Índice Maestro de Entregables por Materia y Etapa
+## Índice de entregas por etapa
 
-### 🛡️ Documentación Normativa de Calidad (SQA, ISO, Auditoría, Procesos y Sello TDL)
-1. **Plan SQA (Estándar IEEE 730 — `E1`):** [`docs/plan-sqa.md`](docs/plan-sqa.md)
-2. **Evaluación Normativa ISO 9001, ISO 9126, ISO/IEC 25010 e ISO/IEC 25012 (`E2`):** [`docs/evaluacion-iso-E2.md`](docs/evaluacion-iso-E2.md)
-3. **Reporte de Auditoría Cruzada entre Equipos (`E2`):** [`docs/auditoria-cruzada-E2.md`](docs/auditoria-cruzada-E2.md)
-4. **Modelos de Procesos (MoProSoft/SPICE/CMMI), Retrospectiva PSP, DataOps y Checklist Sello TDL (`E3`):** [`docs/calidad-sello-E3.md`](docs/calidad-sello-E3.md)
-5. **Declaración de Ética, Legalidad y Privacidad (`E2`):** [`docs/etica-datos.md`](docs/etica-datos.md)
-6. **Datasheet Oficial del Dataset Abierto en Capa Oro (`E3`):** [`data/gold/inmobiliario/DATASHEET.md`](data/gold/inmobiliario/DATASHEET.md)
+| Etapa | Ficha de entrega | Relatoría / documentos |
+| :-: | :--- | :--- |
+| E0 | [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md) | [`docs/E0/propuesta.md`](docs/E0/propuesta.md) |
+| E1 | [`docs/E1/ENTREGA.md`](docs/E1/ENTREGA.md) | [`docs/relatoria-E1.md`](docs/relatoria-E1.md) • [`docs/plan-sqa.md`](docs/plan-sqa.md) |
+| E2 | [`docs/E2/ENTREGA.md`](docs/E2/ENTREGA.md) | [`docs/relatoria-E2.md`](docs/relatoria-E2.md) • [`docs/evaluacion-iso-E2.md`](docs/evaluacion-iso-E2.md) • [`docs/auditoria-cruzada-E2.md`](docs/auditoria-cruzada-E2.md) • [`docs/etica-datos.md`](docs/etica-datos.md) |
+| E3 | [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md) | [`docs/relatoria-E3.md`](docs/relatoria-E3.md) • [`docs/E3/datasheet.md`](docs/E3/datasheet.md) • [`docs/calidad-sello-E3.md`](docs/calidad-sello-E3.md) |
+| E4 | [`docs/E4/ENTREGA.md`](docs/E4/ENTREGA.md) | [`docs/relatoria-final.md`](docs/relatoria-final.md) • [`docs/reporte-final.pdf`](docs/reporte-final.pdf) |
 
-### 📋 Fichas Técnicas de Entrega y Relatorías
-- **Entrega E0 (`tag: e0`):** [`docs/E0/propuesta.md`](docs/E0/propuesta.md) | [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md)
-- **Entrega E1 (`tag: e1`):** [`docs/E1/ENTREGA.md`](docs/E1/ENTREGA.md) | [`docs/relatoria-E1.md`](docs/relatoria-E1.md)
-- **Entrega E2 (`tag: e2`):** [`docs/E2/ENTREGA.md`](docs/E2/ENTREGA.md) | [`docs/relatoria-E2.md`](docs/relatoria-E2.md)
-- **Entrega E3 y Demo Day (`tag: e3`):** [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md)
+### Notebooks reproducibles
+- E1: [`docs/E1/limpieza.ipynb`](docs/E1/limpieza.ipynb) • [`docs/E1/pronostico_series_tiempo.ipynb`](docs/E1/pronostico_series_tiempo.ipynb)
+- E2: [`docs/E2/geoespacial_linaje.ipynb`](docs/E2/geoespacial_linaje.ipynb) • [`docs/E2/experimento_factorial_2k.ipynb`](docs/E2/experimento_factorial_2k.ipynb)
+- E3: [`docs/E3/analisis_multivariado_pca_manova.ipynb`](docs/E3/analisis_multivariado_pca_manova.ipynb)
 
-### 📓 Notebooks Reproducibles Ejecutados
-- **E1 (Limpieza Estadística y Pandera):** [`docs/E1/limpieza.ipynb`](docs/E1/limpieza.ipynb)
-- **E1 (Pronóstico de Series de Tiempo):** [`docs/E1/pronostico_series_tiempo.ipynb`](docs/E1/pronostico_series_tiempo.ipynb)
-- **E2 (Geoespacial DENUE/OSM y Linaje):** [`docs/E2/geoespacial_linaje.ipynb`](docs/E2/geoespacial_linaje.ipynb)
-- **E2 (Diseño Experimental Factorial $2^k$):** [`docs/E2/experimento_factorial_2k.ipynb`](docs/E2/experimento_factorial_2k.ipynb)
-- **E3 (Análisis Multivariado PCA y MANOVA):** [`docs/E3/analisis_multivariado_pca_manova.ipynb`](docs/E3/analisis_multivariado_pca_manova.ipynb)
+### Datos y cartografía
+- Mapa interactivo (3 regiones): [`docs/E2/mapa_interactivo_zmvm.html`](docs/E2/mapa_interactivo_zmvm.html)
+- Mapa coroplético: [`docs/E2/mapa_coropletico_precio_equipamiento_zmvm.png`](docs/E2/mapa_coropletico_precio_equipamiento_zmvm.png)
+- Linaje Oro → Bronce: [`data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.csv`](data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.csv)
+- Datasheet del dataset abierto: [`data/gold/inmobiliario/DATASHEET.md`](data/gold/inmobiliario/DATASHEET.md)
+- Bitácoras PSP: [`calidad/`](calidad/)
 
-### 🗺️ Cartografía y Linaje Criptográfico
-- **Mapa Interactivo Satelital Híbrido (Google Earth Style):** [`docs/E2/mapa_interactivo_zmvm.html`](docs/E2/mapa_interactivo_zmvm.html)
-- **Mapa Coroplético de Alta Resolución (`PNG`):** [`docs/E2/mapa_coropletico_precio_equipamiento_zmvm.png`](docs/E2/mapa_coropletico_precio_equipamiento_zmvm.png)
-- **Catálogo Maestro de Linaje (`Oro -> Bronce`):** [`data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.csv`](data/gold/inmobiliario/catalogo_linaje_oro_a_bronce.csv)
+## Licencia de datos
+Los cubos de `data/gold/` se publican bajo **CC BY 4.0** (derivados de OpenStreetMap bajo **ODbL 1.0**). Fuentes: Banco de México (SIE), INEGI (DENUE, MGN) y © OpenStreetMap contributors.

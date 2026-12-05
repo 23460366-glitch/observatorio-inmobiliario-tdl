@@ -1,7 +1,7 @@
 fecha,integrante,entrega,modulo,fase_psp,hora_inicio,hora_fin,interrupcion_min,tiempo_planeado_min,tiempo_real_min,error_estimacion_pct,comentarios
 2026-11-05,Juan Antonio Ortiz Hinojosa,E0,propuesta_observatorio,Planeacion,17:00,18:10,5,60,65,8.33,Definicion del sector inmobiliario ZMVM y delimitacion de la pregunta detonadora
 2026-11-06,Juan Antonio Ortiz Hinojosa,E0,entrevista_campo,Investigacion_Diseno,11:00,11:55,5,45,50,11.11,Ejecucion de entrevista de 22 min con administrador de propiedades y sintesis de hallazgos
-2026-11-07,Juan Antonio Ortiz Hinojosa,E0,preguntas_analiticas,Diseno,16:00,17:20,10,75,70,-6.67,Formulacion matematica de la trilectica estadistica (E1 SARIMAX, E2 Monte Carlo, E3 ANOVA)
+2026-11-07,Juan Antonio Ortiz Hinojosa,E0,preguntas_analiticas,Diseno,16:00,17:20,10,75,70,-6.67,"Formulacion matematica de la trilectica estadistica (E1 SARIMAX, E2 Monte Carlo, E3 ANOVA)"
 2026-11-07,Juan Antonio Ortiz Hinojosa,E0,extractor_bronce,Codificacion,19:00,20:45,10,90,95,5.56,Desarrollo del modulo de consulta BANXICO SIE y auditoria programatica de robots.txt
 2026-11-08,Juan Antonio Ortiz Hinojosa,E0,validacion_e0,Pruebas_Revision,14:00,15:00,5,50,55,10.00,Revision de completitud de 36 periodos mensuales y redaccion de propuesta.md
 2026-11-13,Juan Antonio Ortiz Hinojosa,E1,diagnostico_faltantes,Diseno,16:00,17:05,5,55,60,9.09,Diseno de pruebas Chi-cuadrado y t de Welch para clasificar mecanismos MCAR MAR y MNAR
@@ -13,3 +13,5 @@ fecha,integrante,entrega,modulo,fase_psp,hora_inicio,hora_fin,interrupcion_min,t
 2026-11-21,Juan Antonio Ortiz Hinojosa,E2,cartografia_y_notebook_e2,Codificacion,09:30,11:15,5,100,100,0.00,Generacion de mapa coropletico PNG mapa interactivo Folium HTML y notebook geoespacial_linaje.ipynb
 2026-11-21,Juan Antonio Ortiz Hinojosa,E3,motor_estadistico_pca_manova,Codificacion,11:20,12:35,5,70,70,0.00,Implementacion de normalidad Mardia PCA Biplot MANOVA Wilks/Pillai y experimento factorial 2^3 en analytics_e3_e4.py
 2026-11-21,Juan Antonio Ortiz Hinojosa,E3,tablero_streamlit_y_notebooks,Codificacion,12:40,13:30,5,45,45,0.00,Desarrollo del Observatorio Web en tablero/app.py (4 pestanas Demo Day) y notebooks E1/E2/E3
+2026-12-04,Juan Antonio Ortiz Hinojosa,E4,expansion_zmg_y_ux_ejecutiva,Codificacion,09:00,10:35,5,90,90,0.00,Integracion geoespacial de Guadalajara-ZMG (8 zonas) y rediseno UX de alto contraste en tablero/app.py
+2026-12-04,Juan Antonio Ortiz Hinojosa,E4,reportes_pdf_e4_y_cliente,Documentacion,10:40,11:55,5,70,70,0.00,Generacion programatica de docs/reporte-final.pdf y docs/E4/reporte_inteligencia_cliente.pdf con ReportLab

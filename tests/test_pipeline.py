@@ -28,6 +28,10 @@ from src.benchmark_optimizacion_e3 import (
     load_or_run_e3_optimization_report,
     run_e3_pipeline_optimization_benchmark,
 )
+from src.build_reporte_final_e4 import (
+    compute_psp_summary,
+    main as main_build_reporte_final_e4,
+)
 from src.extract_bronze import (
     check_robots_txt,
     fetch_banxico_macro_series,
@@ -378,3 +382,68 @@ def test_entrypoints_and_zero_hardcoded_secrets():
     for py_file in (BASE_DIR / "src").glob("*.py"):
         text = py_file.read_text(encoding="utf-8")
         assert not secret_pattern.search(text), f"Posible secreto detectado en {py_file.name}"
+
+
+def test_e4_final_closure_package_and_relative_links():
+    """
+    Audita el paquete completo de cierre Entrega Final E4 (Tag `e4`):
+      1. Ejecución limpia de `src/build_reporte_final_e4.py`.
+      2. `docs/reporte-final.pdf` existe, pesa > 50 KB, tiene >= 8 páginas válidas y las 6 secciones.
+      3. `docs/E4/reporte_inteligencia_cliente.pdf` existe, tiene <= 2 páginas y cero jerga estadística.
+      4. `docs/relatoria-final.md`, `docs/E4/ENTREGA.md` y `README.md` existen con 0 enlaces relativos rotos.
+    """
+    from pypdf import PdfReader
+
+    psp = compute_psp_summary()
+    assert psp["total_sesiones"] >= 30
+    assert psp["total_defectos"] == psp["total_defectos_cerrados"]
+    assert psp["total_ape_pct"] <= 15.0
+
+    res = main_build_reporte_final_e4()
+    assert "reporte_final" in res and "reporte_cliente" in res
+
+    rf_pdf = BASE_DIR / "docs/reporte-final.pdf"
+    cl_pdf = BASE_DIR / "docs/E4/reporte_inteligencia_cliente.pdf"
+    assert rf_pdf.exists() and rf_pdf.stat().st_size > 50_000
+    assert cl_pdf.exists() and cl_pdf.stat().st_size > 20_000
+
+    rf_reader = PdfReader(str(rf_pdf))
+    assert len(rf_reader.pages) >= 8
+    rf_text = "\n".join(page.extract_text() or "" for page in rf_reader.pages)
+    for expected_phrase in (
+        "Juan Antonio Ortiz Hinojosa",
+        "Diego Alberto Virgen Cuéllar",
+        "Arquitectura Medallion",
+        "Evidencia Estadística Consolidada",
+        "Sistema de Calidad",
+        "Modelo de Negocio B2B",
+        "Relatoría Final de Aprendizaje",
+    ):
+        assert expected_phrase in rf_text, f"Falta sección/frase en reporte-final.pdf: {expected_phrase}"
+    assert "■" not in rf_text, "No deben existir glifos faltantes (■) en reporte-final.pdf"
+
+    cl_reader = PdfReader(str(cl_pdf))
+    assert 1 <= len(cl_reader.pages) <= 2, f"El reporte de cliente debe tener máximo 2 páginas, tiene {len(cl_reader.pages)}"
+    cl_text = "\n".join(page.extract_text() or "" for page in cl_reader.pages)
+    for city in ("Colima", "Guadalajara", "CDMX"):
+        assert city in cl_text
+    for forbidden_jargon in ("Ljung-Box", "Wilks", "Mardia", "Shapiro-Wilk", "homocedasticidad"):
+        assert forbidden_jargon not in cl_text, f"Jerga estadística no permitida en reporte cliente: {forbidden_jargon}"
+
+    md_link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    for md_rel in (
+        "README.md",
+        "docs/E4/ENTREGA.md",
+        "docs/relatoria-final.md",
+        "docs/E4/reporte_inteligencia_cliente.md",
+    ):
+        md_file = BASE_DIR / md_rel
+        assert md_file.exists() and md_file.stat().st_size > 500, f"Falta documento E4: {md_rel}"
+        content = md_file.read_text(encoding="utf-8")
+        for raw_target in md_link_re.findall(content):
+            target = raw_target.split("#", 1)[0].strip()
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            resolved = (md_file.parent / target).resolve()
+            assert resolved.exists(), f"Enlace relativo roto en {md_rel}: {raw_target} -> {resolved}"
+

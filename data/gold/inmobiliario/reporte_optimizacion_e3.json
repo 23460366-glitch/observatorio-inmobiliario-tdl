@@ -1,6 +1,6 @@
 {
   "entregable": "E3 — Optimización Medida del Pipeline (Antes vs. Después)",
-  "fecha_medicion_utc": "2026-12-04T17:53:23.260947+00:00",
+  "fecha_medicion_utc": "2026-12-05T20:41:04.351868+00:00",
   "n_registros_evaluados_por_corrida": 3027,
   "n_corridas_repetidas": 2,
   "tecnicas_aplicadas": [
@@ -11,12 +11,12 @@
     "Downcasting de tipos numéricos (float64 -> float32, int64 -> int16) y codificación category + reducción columnar"
   ],
   "metricas_tiempo_ms": {
-    "media_antes_ms": 3395.88,
-    "media_despues_ms": 478.96,
-    "p95_antes_ms": 3478.63,
-    "p95_despues_ms": 484.45,
-    "reduccion_tiempo_pct": 85.9,
-    "speedup_factor_x": 7.09
+    "media_antes_ms": 4995.97,
+    "media_despues_ms": 650.62,
+    "p95_antes_ms": 5076.92,
+    "p95_despues_ms": 672.03,
+    "reduccion_tiempo_pct": 86.98,
+    "speedup_factor_x": 7.68
   },
   "metricas_memoria": {
     "tracemalloc_pico_antes_mib": 13.301,
@@ -51,21 +51,21 @@
   "tabla_comparativa": [
     {
       "dimension": "Tiempo de Ejecución Medio (ms)",
-      "antes_pipeline_base": 3395.88,
-      "despues_pipeline_optimizado_e3": 478.96,
+      "antes_pipeline_base": 4995.97,
+      "despues_pipeline_optimizado_e3": 650.62,
       "unidad": "ms",
-      "mejora_absoluta": 2916.92,
-      "mejora_relativa_pct": 85.9,
-      "factor_mejora": "7.09x más rápido"
+      "mejora_absoluta": 4345.35,
+      "mejora_relativa_pct": 86.98,
+      "factor_mejora": "7.68x más rápido"
     },
     {
       "dimension": "Latencia P95 del Lote Completo (ms)",
-      "antes_pipeline_base": 3478.63,
-      "despues_pipeline_optimizado_e3": 484.45,
+      "antes_pipeline_base": 5076.92,
+      "despues_pipeline_optimizado_e3": 672.03,
       "unidad": "ms",
-      "mejora_absoluta": 2994.18,
-      "mejora_relativa_pct": 86.07,
-      "factor_mejora": "7.18x menor P95"
+      "mejora_absoluta": 4404.89,
+      "mejora_relativa_pct": 86.76,
+      "factor_mejora": "7.55x menor P95"
     },
     {
       "dimension": "Memoria Dinámica Pico (tracemalloc Heap)",

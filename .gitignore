@@ -9,3 +9,6 @@ Thumbs.db
 .coverage
 .pytest_cache/
 .ruff_cache/
+.streamlit/secrets.toml
+*.tmp
+*.log
