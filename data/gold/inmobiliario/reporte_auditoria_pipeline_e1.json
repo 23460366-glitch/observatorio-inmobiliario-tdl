@@ -1,6 +1,6 @@
 {
   "pipeline": "Observatorio Inmobiliario ZMVM, Colima & Guadalajara — Pipeline E1 (Bronce -> Plata -> Oro)",
-  "executed_at_utc": "2026-12-05T20:44:23.815893+00:00",
+  "executed_at_utc": "2027-01-01T14:07:08.720755+00:00",
   "integracion_y_conflictos": {
     "total_registros_bronce": 1299,
     "total_periodos_macro": 36,
